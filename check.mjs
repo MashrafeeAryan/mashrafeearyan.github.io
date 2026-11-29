@@ -4,6 +4,8 @@ import {fileURLToPath} from 'node:url';
 const root=path.dirname(fileURLToPath(import.meta.url));
 const data=JSON.parse(await readFile(path.join(root,'portfolio.json'),'utf8'));
 const pages=['index.html','blogs/index.html','why/index.html','what/index.html','projects/index.html',...data.sections.map(s=>s.id+'/index.html')];
+const posts=JSON.parse(await readFile(path.join(root,'blog-posts.json'),'utf8'));
+for(const p of posts)pages.push('blogs/'+p.slug+'/index.html');
 let count=0;
 for(const file of pages){
  const html=await readFile(path.join(root,file),'utf8');
@@ -21,4 +23,6 @@ for(const s of data.sections)for(const c of s.cases)for(const f of ['title','pro
 await stat(path.join(root,'assets','portrait.jpg'));
 const homepage=await readFile(path.join(root,'index.html'),'utf8');
 if(!homepage.includes('id="experience"')||(homepage.match(/class="experience-row"/g)||[]).length!==6)throw Error('Homepage experience timeline missing entries');
+const blogIndex=await readFile(path.join(root,'blogs/index.html'),'utf8');
+for(const p of posts){if(!blogIndex.includes('href="'+p.slug+'/'))throw Error('Missing blog article '+p.slug);}
 console.log('Verified '+pages.length+' pages and '+count+' local links.');

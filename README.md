@@ -6,7 +6,7 @@ A soft blue-gray editorial portfolio with centered home / blogs / why / what nav
 
 Edit the content in `portfolio.json`, or the page templates in `build.mjs`. Run `node build.mjs` and `node check.mjs`. Commit the generated HTML together with source changes. No dependencies or build service are required.
 
-GitHub Pages serves `main` from the repository root at https://mashrafeearyan.github.io/bruhhhh/.
+GitHub Pages serves `main` from the repository root at https://mashrafeearyan.github.io/.
 
 ## Content and evidence
 
@@ -28,3 +28,7 @@ The original artwork is retained in assets but is not displayed in the new layou
 ## Experience timeline logos
 
 Logos identify the organizations and projects discussed; they do not imply endorsement. Original colors and proportions are retained. Sources: [MLH brand guidelines](https://www.mlh.com/brand-guidelines), [Apache Arrow visual identity](https://arrow.apache.org/visual_identity/), [Parquet logo](https://commons.wikimedia.org/wiki/File:Apache_Parquet_logo.svg), [NVIDIA](https://commons.wikimedia.org/wiki/File:NVIDIA_logo.svg), [AMD](https://commons.wikimedia.org/wiki/File:AMD_Logo.svg), [Microsoft](https://commons.wikimedia.org/wiki/File:Microsoft_icon.svg), [Cornell](https://commons.wikimedia.org/wiki/File:Cornell_University_seal.svg), and the [CampCrunch repository](https://github.com/MashrafeeAryan/CampCrunch). Other entries remain text-only. Third-party marks belong to their respective owners.
+
+## Publishing a blog
+
+Add an entry to `blog-posts.json` with a unique URL slug, ISO date, title, summary, category (`nvidia` or `parquet`), and article sections. Use paragraph and code blocks, with inline backticks for code. Run `node build.mjs` and `node check.mjs`, then commit the JSON and generated pages. The index is automatically sorted newest first and displays each project's logo in place of a photo. NVIDIA symbol from [Simple Icons](https://github.com/simple-icons/simple-icons/blob/develop/icons/nvidia.svg), in NVIDIA green; Parquet logo from the [Apache Parquet format repository](https://github.com/apache/parquet-format/blob/master/logo/parquet-logos_1.svg).

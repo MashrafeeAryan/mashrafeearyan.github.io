@@ -1,0 +1,89 @@
+[
+  {
+    "slug": "matx-saving-multiple-tensors",
+    "category": "nvidia",
+    "date": "2026-11-28",
+    "title": "Saving multiple tensors in one MAT file with MatX",
+    "summary": "Why writing tensors one at a time overwrites the file, and how a dictionary-based API lets MatX save them together.",
+    "source": "https://github.com/NVIDIA/MatX/pull/1309",
+    "sections": [
+      {
+        "heading": "Issue",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "`matx::io::write_mat` saves only one tensor per `.mat` file. We want to save more than one tensor per file."
+          }
+        ]
+      },
+      {
+        "heading": "Elaborate",
+        "level": 3,
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Imagine a `.mat` file as a container for variables. The MatX program that I wrote has two tensors named `tensorA` and `tensorB`, and I want both of them in a specific `.mat` file called `experiment.mat`."
+          },
+          {
+            "type": "p",
+            "text": "However, after we save `tensorA`, when we try to save `tensorB` to the same file, `tensorB` overwrites `tensorA`. We want to save both of them together and avoid the overwrite."
+          }
+        ]
+      },
+      {
+        "heading": "Solution",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "We updated the API (`matx::io::write_mat`) in our proposed change. It now lets us collect both tensors and then write the file once."
+          }
+        ]
+      },
+      {
+        "heading": "Elaborate",
+        "level": 3,
+        "blocks": []
+      },
+      {
+        "heading": "OLD",
+        "level": 4,
+        "blocks": [
+          {
+            "type": "p",
+            "text": "In the old API, `matx::io::write_mat(tensor, filename, name)` accepted one tensor and one variable name. Each call converted the tensor to a NumPy array, created a fresh one-entry `pybind11::dict`, and passed it to `scipy.io.savemat`. However, every time we called `matx::io::write_mat()`, it rewrote the file."
+          },
+          {
+            "type": "p",
+            "text": "An example of how users used to use it (both calls target the same file):"
+          },
+          {
+            "type": "code",
+            "text": "matx::io::write_mat(input, \"experiment.mat\", \"input\");\nmatx::io::write_mat(result, \"experiment.mat\", \"result\");"
+          }
+        ]
+      },
+      {
+        "heading": "NEW",
+        "level": 4,
+        "blocks": [
+          {
+            "type": "p",
+            "text": "We created a new API call, `matx::io::add_mat_variable(dict, name, tensor)`, that converts the tensor to a NumPy array and inserts it into a dictionary. You can call it repeatedly to collect multiple tensors in memory. As a result, we are essentially storing the tensors in a dictionary."
+          },
+          {
+            "type": "p",
+            "text": "An example of how users would use it:"
+          },
+          {
+            "type": "code",
+            "text": "pybind11::dict variables;\n\nmatx::io::add_mat_variable(variables, \"input\", input);\nmatx::io::add_mat_variable(variables, \"result\", result);\nmatx::io::write_mat(variables, \"experiment.mat\");"
+          },
+          {
+            "type": "p",
+            "text": "Now `experiment.mat` contains both `input` and `result` as separate named variables."
+          }
+        ]
+      }
+    ]
+  }
+]
