@@ -24,3 +24,7 @@ Performance claims are scoped to their source: the 704× CUDA result is a projec
 The publication is listed separately from the ASU internship. The original résumé PDF, phone number, and email have not been uploaded.
 
 The original artwork is retained in assets but is not displayed in the new layout. The homepage portrait is the user-supplied image.
+
+## Experience timeline logos
+
+Logos identify the organizations and projects discussed; they do not imply endorsement. Original colors and proportions are retained. Sources: [MLH brand guidelines](https://www.mlh.com/brand-guidelines), [Apache Arrow visual identity](https://arrow.apache.org/visual_identity/), [Parquet logo](https://commons.wikimedia.org/wiki/File:Apache_Parquet_logo.svg), [NVIDIA](https://commons.wikimedia.org/wiki/File:NVIDIA_logo.svg), [AMD](https://commons.wikimedia.org/wiki/File:AMD_Logo.svg), [Microsoft](https://commons.wikimedia.org/wiki/File:Microsoft_icon.svg), [Cornell](https://commons.wikimedia.org/wiki/File:Cornell_University_seal.svg), and the [CampCrunch repository](https://github.com/MashrafeeAryan/CampCrunch). Other entries remain text-only. Third-party marks belong to their respective owners.
