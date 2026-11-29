@@ -151,7 +151,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:24px}
 
 /* Homepage focus areas: compact bullets with the same editorial typography. */
 .intro-focus{margin:19px 0;padding-left:1.25em}
-.intro-focus li+li{margin-top:12px}
+.intro-focus li+li{margin-top:8px}
 
 /* Open source: original logo marks on the page background, no containers. */
 .opensource-heading{margin-bottom:24px}
