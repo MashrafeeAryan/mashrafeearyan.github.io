@@ -186,3 +186,17 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:24px}
 .pr-result{font-weight:600;color:var(--ink)}
 .pr-source{margin-top:20px;font:12px/1.6 var(--mono);color:var(--accent)}
 @media(max-width:650px){.pr-heading-title{gap:8px 12px}.pr-all-link{margin-left:0;flex-basis:100%}.pr-card{padding:15px 16px}.pr-card h2{font-size:22px}.pr-card-head{gap:4px 12px}.pr-card-meta{font-size:14px}.pr-card p{font-size:17px}}
+
+/* Shared top-right social links and the little scroll companion. */
+.topbar{position:relative}
+.header-social{position:absolute;top:0;right:clamp(20px,3.2vw,48px);height:52px;display:flex;align-items:center;gap:14px;color:var(--muted)}
+.header-social a{display:grid;place-items:center;width:28px;height:32px}
+.header-social a:hover{color:var(--ink)}
+.scroll-cat{position:fixed;right:18px;bottom:12px;z-index:5;display:flex;flex-direction:column;align-items:center;gap:1px;padding:5px 7px 0;border:0;border-radius:0;background:var(--bg);color:var(--accent);cursor:pointer}
+.scroll-cat-message{font:italic 12px/1.3 var(--serif);white-space:nowrap}
+.scroll-cat svg{display:block;animation:cat-peek 4.5s ease-in-out infinite;transform-origin:center bottom}
+.scroll-cat:hover{color:var(--ink)}
+@keyframes cat-peek{0%,76%,100%{transform:translateY(0)}82%{transform:translateY(-4px)}90%{transform:translateY(0)}}
+@media(min-width:1200px){.scroll-cat{right:max(18px,calc((100vw - 945px)/4 - 48px))}}
+@media(max-width:850px){.header-social{position:static;height:34px;justify-content:flex-end;padding-right:20px}.scroll-cat{right:8px;bottom:8px}.scroll-cat svg{width:58px;height:42px}.scroll-cat-message{font-size:11px}}
+@media(prefers-reduced-motion:reduce){.scroll-cat svg{animation:none}}
