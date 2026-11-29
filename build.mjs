@@ -10,7 +10,7 @@ const experience = [
   {
     "date": "Sep 2026 – Dec 2026",
     "name": "Apache Arrow / Parquet",
-    "role": "MLH Software Engineering Fellow",
+    "role": "MLH × G-Research Software Engineering Fellow",
     "description": "Working on compression and reader/writer performance in Apache Arrow.",
     "href": "mlh/"
   },
@@ -55,12 +55,8 @@ const experienceLogos=[
       "https://static.mlh.io/brand-assets/logo/official/mlh-logo-color.svg"
     ],
     [
-      "Apache Arrow",
-      "assets/logos/arrow.svg"
-    ],
-    [
-      "Apache Parquet",
-      "https://upload.wikimedia.org/wikipedia/commons/4/47/Apache_Parquet_logo.svg"
+      "G-Research",
+      "assets/logos/g-research.svg"
     ]
   ],
   [
@@ -103,7 +99,7 @@ function render(data){
  const external=(label,url)=>`<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(label)} ↗</a>`;
  const navItems=[['home',''],['blogs','blogs/'],['why','why/'],['what','what/'],['projects','projects/'],['open source','open-source/']];
  const page=(title,desc,body,prefix='',active='what',extra='')=>`<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#edf0f3"><title>${esc(title)}</title><meta name="description" content="${esc(desc)}"><link rel="stylesheet" href="${prefix}styles.css?v=${active==='home'?'editorial-blue-intro-focus':active==='blogs'?'editorial-blog-v1':active==='projects'?'editorial-projects-v2':active==='open source'?'editorial-open-source-v2':'editorial-blue'}"><script src="${prefix}app.js?v=editorial-blue" defer></script>${extra}</head>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#edf0f3"><title>${esc(title)}</title><meta name="description" content="${esc(desc)}"><link rel="stylesheet" href="${prefix}styles.css?v=${active==='home'?'editorial-blue-fellowship-logos':active==='blogs'?'editorial-blog-v1':active==='projects'?'editorial-projects-v2':active==='open source'?'editorial-open-source-v2':'editorial-blue'}"><script src="${prefix}app.js?v=editorial-blue" defer></script>${extra}</head>
 <body><a class="skip-link" href="#main">Skip to content</a><header class="topbar"><nav class="primary-nav wrap" aria-label="Main navigation">${navItems.map(([label,path])=>`<a href="${prefix||'./'}${path}"${label===active?' aria-current="page"':''}>${label}</a>`).join('')}</nav></header>
 <main id="main" class="wrap page">${body}</main><footer><div class="wrap">${external('GitHub','https://github.com/MashrafeeAryan')}${external('LinkedIn','https://www.linkedin.com/in/mashrafeearyan/')}</div></footer></body></html>\n`;
  const heading=(name,aside='')=>`<div class="heading"><h1>${esc(name)}</h1>${aside?`<span class="micro">${esc(aside)}</span>`:''}</div>`;
