@@ -4,7 +4,7 @@ import {fileURLToPath} from 'node:url';
 const root=path.dirname(fileURLToPath(import.meta.url));
 const data=JSON.parse(await readFile(path.join(root,'portfolio.json'),'utf8'));
 let count=0;
-const pageFiles=['index.html',...data.sections.map(s=>s.id+'/index.html'),'projects/index.html'];
+const pageFiles=['index.html',...data.sections.map(s=>s.id+'/index.html'),'projects/index.html','blogs/index.html','why/index.html','what/index.html'];
 for(const file of pageFiles){
  const html=await readFile(path.join(root,file),'utf8');
  for(const [,url] of html.matchAll(/(?:href|src)="([^"]+)"/g)){
@@ -17,6 +17,7 @@ for(const file of pageFiles){
   if(info.isDirectory())await stat(path.join(target,'index.html'));
   count++;
  }
+ if(!html.includes('class="primary-nav"')||!html.includes('aria-current="page"'))throw new Error(`Missing primary navigation: ${file}`);
  if(!html.includes('<main id="main"'))throw new Error(`Missing skip-link target: ${file}`);
  if(/HEY, I|CURRENT ORBIT|Bruhhhhh/.test(html))throw new Error(`Old copy in ${file}`);
 }

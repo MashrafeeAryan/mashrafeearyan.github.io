@@ -113,3 +113,80 @@ footer{flex-wrap:wrap}
 .object.cpp .float{width:86%}
 
 .object.chexsa .float{width:86%}
+
+/* A quiet personal archive: midnight blue, walnut and parchment. */
+:root{--bg:#101923;--surface:#192430;--muted:#a8b2bf;--line:#35404b;--warm:#ba997b;--paper:#e7d5bf;--walnut:#735440}
+body{color:#d8dee6}
+.spectrum{height:0;background:none}
+.page{max-width:1056px;padding:0 48px}
+.topbar{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);height:104px;gap:16px}
+.wordmark{width:66px;height:76px;justify-self:start}
+.wordmark img{width:64px;height:72px}
+.primary-nav{grid-column:2;display:flex;align-items:center;justify-content:center;gap:clamp(14px,4vw,34px)}
+.primary-nav a{font-size:16px;color:var(--muted);padding:9px 0;border-bottom:1px solid transparent;white-space:nowrap}
+.primary-nav a:hover,.primary-nav a[aria-current=page]{color:var(--paper);border-bottom-color:var(--warm)}
+a:focus-visible,button:focus-visible{outline-color:var(--warm);outline-offset:5px}
+h1,.domain-hero h1{font-family:Georgia,'Times New Roman',serif;font-weight:400;color:var(--paper);letter-spacing:-1.5px}
+.intro{text-align:center;padding:85px 0 75px}
+.intro h1{font-size:clamp(42px,7vw,78px);margin-bottom:16px}
+.intro-copy{font-size:clamp(19px,2.5vw,25px);letter-spacing:0}
+#typed-text::after{background:var(--warm)}
+.home-links{max-width:640px;margin:auto;padding:38px 0 68px}
+.home-links h2{font:400 25px Georgia,serif;color:var(--paper);margin:0 0 12px}
+.home-links a{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding:17px 0;color:#c7d0dc;font-size:17px}
+.home-links a span,.home-links a:hover{color:var(--warm)}
+.reading-page{max-width:760px;margin:0 auto;padding:46px 0 76px;min-height:55vh}
+.reading-page h1{font-size:clamp(42px,6vw,66px);margin-bottom:22px}
+.reading-page p{font-size:18px;line-height:1.8;color:var(--muted);margin:0 0 20px}
+.reading-page p a{color:var(--paper);text-decoration:underline;text-decoration-color:var(--warm);text-underline-offset:4px}
+.work-index .interests{padding:15px 0 0}
+.work-index .objects{grid-template-columns:1fr;gap:0}
+.work-index .object{display:grid;grid-template-columns:72px 1fr;align-items:center;gap:20px;border-bottom:1px solid var(--line);padding:12px 8px;perspective:none}
+.work-index .object:hover{background:var(--surface)}
+.work-index .visual{height:66px}
+.work-index .float{width:66px;max-width:66px;animation:none}
+.work-index .sprite{transform:none;filter:none}
+.work-index .caption{border:0;padding:0}
+.work-index .title{font:400 22px Georgia,serif;color:var(--paper)}
+.work-index .title>span,.work-index .object:hover .title>span{color:var(--warm)}
+.halo{display:none}
+.domain-page{--accent:186,153,123!important}
+.domain-hero{padding:40px 0 36px}
+.domain-hero h1{font-size:clamp(42px,5.5vw,65px)}
+.domain-hero p{font-size:19px}
+.hero-object .visual{height:190px}
+.hero-object .float{max-width:190px}
+.section-nav a{color:var(--muted)}
+.case-grid{gap:24px}
+.case-card{background:var(--surface);border-color:var(--line);border-radius:8px}
+.case-visual{background:#14202c;border-color:var(--line);height:175px}
+.case-visual pre{color:#d8dee6}
+.case-meta,.case-summary,.case-story p,.source-note{color:#b9c4d0}
+.case-card h2{font:400 27px/1.3 Georgia,serif;color:var(--paper);letter-spacing:0}
+.case-card details{border-color:var(--line)}
+.tags li{background:#243241;color:#c3ccd7}
+.status,.status.complete{color:var(--paper);border-color:var(--walnut);background:transparent}
+.filters button{border-color:var(--line);color:var(--muted)}
+.case-links a{color:var(--paper);text-decoration-color:var(--walnut)}
+.next-section{font:400 25px Georgia,serif;color:var(--paper)}
+footer{font-size:14px;color:var(--muted);gap:16px}
+footer a:hover{color:var(--paper)}
+.skip-link{background:var(--paper);color:var(--bg)}
+@media(max-width:560px){
+ .page{padding:0 22px}
+ .topbar{height:108px;grid-template-columns:1fr;grid-template-rows:52px auto;gap:0;justify-items:center;align-content:center}
+ .wordmark{grid-column:1;justify-self:center;width:46px;height:48px}
+ .wordmark img{width:44px;height:48px}
+ .primary-nav{grid-column:1;gap:26px}
+ .primary-nav a{font-size:15px}
+ .intro{padding:52px 0 48px}
+ .reading-page{padding:30px 0 50px}
+ .home-links{padding:28px 0 48px}
+ .domain-hero{padding:24px 0 32px}
+ .hero-object .visual{height:145px}
+ .hero-object .float{max-width:145px}
+ .work-index .object{grid-template-columns:58px 1fr;gap:12px}
+ .work-index .visual{height:55px}
+ .work-index .float{width:55px;max-width:55px}
+ .work-index .title{font-size:20px}
+}

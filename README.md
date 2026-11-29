@@ -1,6 +1,6 @@
 # Just breathe.
 
-A static portfolio with a transparent puppy header, typing headline, and seven floating objects linking to dedicated work pages.
+A static personal portfolio with a midnight-blue and warm-brown theme, the original puppy and typing headline, and centered home / blogs / why / what navigation. The seven original work sections are available from the what page.
 
 ## Pages
 
@@ -23,7 +23,7 @@ node build.mjs
 node check.mjs
 ```
 
-The generator writes the homepage and seven directory index pages. Commit the generated HTML along with the source. No dependencies or build service are needed for hosting. `app.js` adds typing, pointer tilt, and GPU-page filters. Navigation, case studies, and links work without JavaScript.
+The generator writes the homepage, blogs, why, what, seven work pages, and the legacy projects redirect. Commit the generated HTML along with the source. No dependencies or build service are needed for hosting. `app.js` adds typing, pointer tilt, and GPU-page filters. Navigation, case studies, and links work without JavaScript.
 
 To preview locally:
 
@@ -35,7 +35,7 @@ GitHub Pages serves `main` from the repository root at https://mashrafeearyan.gi
 
 ## Add another section
 
-Add an entry to `portfolio.json` with a unique id, name, accent, intro, image, and cases, then rerun the generator. The homepage wraps additional items into new rows. Each case has a problem, contribution, result, and optional public links.
+Add an entry to `portfolio.json` with a unique id, name, accent, intro, image, and cases, then rerun the generator. The what page lists additional items automatically. Each case has a problem, contribution, result, and optional public links.
 
 Homepage GPU, Rust, and MLH artwork currently uses `assets/objects.png`, a transparent sprite sheet. AI, Projects, and Research have separate transparent images. Motion is CSS/JavaScript applied to rendered artwork, rather than WebGL models. Reduced-motion preferences are respected.
 
