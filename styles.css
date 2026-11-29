@@ -200,3 +200,13 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:24px}
 @media(min-width:1200px){.scroll-cat{right:max(18px,calc((100vw - 945px)/4 - 48px))}}
 @media(max-width:850px){.header-social{position:static;height:34px;justify-content:flex-end;padding-right:20px}.scroll-cat{right:8px;bottom:8px}.scroll-cat svg{width:58px;height:42px}.scroll-cat-message{font-size:14px}}
 @media(prefers-reduced-motion:reduce){.scroll-cat svg{animation:none}}
+
+/* Publication bibliography in the existing editorial style. */
+.publication-list{max-width:850px}
+.publication-entry{border-bottom:1px solid var(--rule);padding:0 0 24px}
+.publication-meta{font:12px/1.6 var(--mono);color:var(--accent);margin-bottom:10px}
+.publication-entry h2{font:400 23px/1.35 var(--serif);margin-bottom:10px}
+.publication-entry h2 a{text-decoration:underline;text-decoration-color:var(--rule);text-underline-offset:4px}
+.publication-entry p:not(.publication-meta){font:17px/1.5 var(--serif);color:var(--muted);margin-top:10px}
+.publication-authors strong{color:var(--ink)}
+.publication-doi a{text-decoration:underline;text-underline-offset:3px;color:var(--accent)}

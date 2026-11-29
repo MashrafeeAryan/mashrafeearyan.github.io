@@ -7,6 +7,13 @@
     "logo": "chexsaai.png"
   },
   {
+    "title": "Pulse2BP",
+    "url": "https://github.com/Break-Through-Tech/Microsoft-1A-educational-blood-pressure-estimation",
+    "description": "A team project with Microsoft × Break Through Tech to estimate blood pressure from physiological signals without a cuff.",
+    "stack": "Python · Machine learning · Signal processing",
+    "logo": "pulse2bp.svg"
+  },
+  {
     "repo": "CUDA-Neural-Network-Engine",
     "title": "CUDA Neural Network Engine",
     "description": "A from-scratch neural network engine with custom matrix operations and CUDA-accelerated matrix multiplication.",
