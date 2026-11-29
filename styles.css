@@ -22,7 +22,7 @@ h3{font:400 22px/1.4 var(--serif)}
 .portrait{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover}
 .intro-copy{font-size:19px;line-height:1.57}
 .intro-copy p+p,.prose p+p{margin-top:19px}
-.intro-copy p a,.refs a{text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--accent)}
+.intro-copy p a,.intro-copy li a,.refs a{text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--accent)}
 .contact{display:flex;gap:15px;align-items:baseline;flex-wrap:wrap;margin-top:25px;font:11px/1.5 var(--mono)}
 .contact a{border-bottom:1px solid var(--rule)}
 .prose{max-width:680px;font-size:19px}
@@ -148,3 +148,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:24px}
 .project-item{display:grid;grid-template-columns:76px minmax(0,1fr);gap:23px;align-items:center}
 .project-logo{display:block;width:64px;height:64px;object-fit:contain}
 @media(max-width:650px){.project-item{grid-template-columns:52px minmax(0,1fr);gap:14px}.project-logo{width:48px;height:48px}}
+
+/* Homepage focus areas: compact bullets with the same editorial typography. */
+.intro-focus{margin:6px 0 19px;padding-left:1.25em}
+.intro-focus li+li{margin-top:3px}
