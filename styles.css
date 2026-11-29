@@ -150,8 +150,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:24px}
 @media(max-width:650px){.project-item{grid-template-columns:52px minmax(0,1fr);gap:14px}.project-logo{width:48px;height:48px}}
 
 /* Homepage focus areas: compact bullets with the same editorial typography. */
-.intro-focus{margin:6px 0 19px;padding-left:1.25em}
-.intro-focus li+li{margin-top:3px}
+.intro-focus{margin:19px 0;padding-left:1.25em}
+.intro-focus li+li{margin-top:12px}
 
 /* Open source: original logo marks on the page background, no containers. */
 .opensource-heading{margin-bottom:24px}
