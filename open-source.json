@@ -52,7 +52,7 @@
       [
         55577,
         "Fast fixed-size-list reads",
-        "Draft",
+        "Open",
         "The general list reader does unnecessary work for fixed-size lists.",
         "Use a fast path for regular non-null lists and fall back for unsupported data.",
         "Up to 5.93× faster median reads in local benchmarks; reported speedups 1.90–5.93× across tested list sizes."
@@ -60,7 +60,7 @@
       [
         55251,
         "Fast fixed-size-list writes",
-        "Draft",
+        "Open",
         "Writing fixed-size lists creates temporary arrays for predictable levels.",
         "Generate levels directly and cache reusable page levels while preserving byte-identical output.",
         "Level caching: 1.30× faster for 10 million values and 1.32× for 100 million (median, cache on vs. off)."
@@ -71,13 +71,6 @@
         "Merged",
         "Parquet kept compression even when space savings were too small to justify decoding overhead.",
         "Add an optional minimum savings threshold in C++ and Python, preserving the default behavior."
-      ],
-      [
-        52579,
-        "Minimum compression savings — initial draft",
-        "Closed · Draft",
-        "Small compression savings can cause unnecessary decoding overhead.",
-        "The initial draft introduced a configurable savings threshold; superseded by #52580."
       ]
     ]
   },
