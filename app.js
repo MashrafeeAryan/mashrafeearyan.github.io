@@ -38,3 +38,10 @@ window.addEventListener('load',queueScrollCat);
 document.addEventListener('toggle',queueScrollCat,true);
 if('ResizeObserver' in window)new ResizeObserver(queueScrollCat).observe(document.body);
 queueScrollCat();
+
+// Privacy-friendly visitor analytics; no visible counter.
+const analyticsScript = document.createElement('script');
+analyticsScript.dataset.goatcounter = 'https://mashrafeearyan.goatcounter.com/count';
+analyticsScript.async = true;
+analyticsScript.src = 'https://gc.zgo.at/count.js';
+document.head.appendChild(analyticsScript);
