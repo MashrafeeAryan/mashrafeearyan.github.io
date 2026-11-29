@@ -8,7 +8,7 @@ const posts=JSON.parse(await readFile(new URL('./blog-posts.json',import.meta.ur
 const data=JSON.parse(await readFile(new URL('./portfolio.json',import.meta.url),'utf8'));
 const experience = [
   {
-    "date": "Sep 2026 – Present",
+    "date": "Sep 2026 – Dec 2026",
     "name": "Apache Arrow / Parquet",
     "role": "MLH Software Engineering Fellow",
     "description": "Working on compression and reader/writer performance in Apache Arrow.",
@@ -22,9 +22,9 @@ const experience = [
     "href": "gpu/"
   },
   {
-    "date": "Aug 2026 – Present",
+    "date": "Aug 2026 – Dec 2026",
     "name": "Microsoft × Break Through Tech",
-    "role": "AI Fellow",
+    "role": "Machine Learning Fellow",
     "description": "Developing a machine learning pipeline for cuffless blood pressure estimation.",
     "href": "ai/"
   },
@@ -103,7 +103,7 @@ function render(data){
  const external=(label,url)=>`<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(label)} ↗</a>`;
  const navItems=[['home',''],['blogs','blogs/'],['why','why/'],['what','what/'],['projects','projects/']];
  const page=(title,desc,body,prefix='',active='what',extra='')=>`<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#edf0f3"><title>${esc(title)}</title><meta name="description" content="${esc(desc)}"><link rel="stylesheet" href="${prefix}styles.css?v=${active==='home'?'editorial-blue-timeline-sizing':active==='blogs'?'editorial-blog-v1':active==='projects'?'editorial-projects-v1':'editorial-blue'}"><script src="${prefix}app.js?v=editorial-blue" defer></script>${extra}</head>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#edf0f3"><title>${esc(title)}</title><meta name="description" content="${esc(desc)}"><link rel="stylesheet" href="${prefix}styles.css?v=${active==='home'?'editorial-blue-timeline-sizing':active==='blogs'?'editorial-blog-v1':active==='projects'?'editorial-projects-v2':'editorial-blue'}"><script src="${prefix}app.js?v=editorial-blue" defer></script>${extra}</head>
 <body><a class="skip-link" href="#main">Skip to content</a><header class="topbar"><nav class="primary-nav wrap" aria-label="Main navigation">${navItems.map(([label,path])=>`<a href="${prefix||'./'}${path}"${label===active?' aria-current="page"':''}>${label}</a>`).join('')}</nav></header>
 <main id="main" class="wrap page">${body}</main><footer><div class="wrap">${external('GitHub','https://github.com/MashrafeeAryan')}${external('LinkedIn','https://www.linkedin.com/in/mashrafeearyan/')}</div></footer></body></html>\n`;
  const heading=(name,aside='')=>`<div class="heading"><h1>${esc(name)}</h1>${aside?`<span class="micro">${esc(aside)}</span>`:''}</div>`;
