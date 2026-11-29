@@ -85,7 +85,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:24px}
 .experience-logos img[alt="Apache Arrow"]{max-width:34px}
 .experience-logos img[alt="CampCrunch"]{height:75px;max-width:180px}
 .experience-logos img[alt="NVIDIA"]{height:34px;max-width:112px}
-.experience-logos img[alt="Ma Research Lab"]{height:38px;max-width:55px}
+.experience-logos img[alt="Ma Research Lab"]{height:56px;max-width:80px}
 .experience-logos img[alt="Break Through Tech"]{height:36px;max-width:86px;mix-blend-mode:multiply}
 .experience-row:nth-child(even) .experience-logos{justify-content:flex-end}
 @media(max-width:650px){
