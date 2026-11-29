@@ -130,3 +130,16 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:24px}
 .article-source{border-top:1px solid var(--rule);padding-top:20px;margin-top:36px;font:13px/1.6 var(--mono);color:var(--accent)}
 .article-source a{text-decoration:underline;text-underline-offset:3px}
 @media(max-width:650px){.blog-item{grid-template-columns:58px minmax(0,1fr);gap:15px;padding:21px 0}.blog-thumbnail{width:58px;min-height:58px}.blog-logo{width:44px;height:44px}.blog-item h2{font-size:25px}.article-body{font-size:18px}.article-body pre{padding:12px}}
+
+/* Text-first personal project archive. */
+.projects-heading{margin-bottom:18px}
+.project-intro{color:var(--muted);font-size:18px;margin-bottom:25px}
+.project-list{border-top:1px solid var(--rule);max-width:850px}
+.project-item{border-bottom:1px solid var(--rule);padding:18px 0 20px}
+.project-item h2{font:400 25px/1.25 var(--serif);margin-bottom:6px;letter-spacing:-.015em}
+.project-item h2 a:hover{text-decoration:underline;text-underline-offset:4px}
+.project-arrow{font:13px var(--mono);color:var(--accent)}
+.project-item p{font:17px/1.55 var(--serif);color:var(--muted)}
+.project-meta{display:flex;flex-wrap:wrap;gap:16px;margin-top:8px;font:11px/1.5 var(--mono);color:var(--accent)}
+.project-meta a{text-decoration:underline;text-underline-offset:3px}
+@media(max-width:650px){.primary-nav{gap:clamp(12px,4vw,26px)}.primary-nav a{font-size:12px}.project-item h2{font-size:23px}}

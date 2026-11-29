@@ -1,6 +1,6 @@
 # Mashrafee Aryan — personal website
 
-A soft blue-gray editorial portfolio with centered home / blogs / why / what navigation, a portrait and a text-first work archive. Existing work categories and case studies retain their URLs and content in `portfolio.json`.
+A soft blue-gray editorial portfolio with centered home / blogs / why / what / projects navigation, a portrait and a text-first work archive. Existing work categories and case studies retain their URLs and content in `portfolio.json`.
 
 ## Edit and build
 
@@ -32,3 +32,7 @@ Logos identify the organizations and projects discussed; they do not imply endor
 ## Publishing a blog
 
 Add an entry to `blog-posts.json` with a unique URL slug, ISO date, title, summary, category (`nvidia` or `parquet`), and article sections. Use paragraph and code blocks, with inline backticks for code. Run `node build.mjs` and `node check.mjs`, then commit the JSON and generated pages. The index is automatically sorted newest first and displays each project's logo in place of a photo. NVIDIA symbol from [Simple Icons](https://github.com/simple-icons/simple-icons/blob/develop/icons/nvidia.svg), in NVIDIA green; Parquet logo from the [Apache Parquet format repository](https://github.com/apache/parquet-format/blob/master/logo/parquet-logos_1.svg).
+
+## Projects
+
+`projects.json` contains selected public original repositories; `projects.mjs` renders their archive. Private repositories, forks and practice repositories are excluded. Run the existing build and check commands after updating the data.

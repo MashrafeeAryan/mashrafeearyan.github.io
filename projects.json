@@ -1,0 +1,81 @@
+[
+  {
+    "repo": "ChexsaAI",
+    "title": "ChexsaAI",
+    "description": "AI assistant for Windows that automates browser, desktop, and Gmail tasks.",
+    "stack": "Python · AI agents"
+  },
+  {
+    "repo": "HyperBerry",
+    "title": "HyperBerry",
+    "description": "A bare-metal Type-1 hypervisor for the Raspberry Pi 5.",
+    "stack": "C++ · AArch64"
+  },
+  {
+    "repo": "Simple",
+    "title": "Simple",
+    "description": "A native Android application helper that fills job applications for review without submitting them.",
+    "stack": "Android"
+  },
+  {
+    "repo": "RunOnGPU",
+    "title": "RunOnGPU",
+    "description": "A command-line tool for running GitHub projects on a GPU through Google Colab.",
+    "stack": "Python · CUDA"
+  },
+  {
+    "repo": "LockIn",
+    "title": "LockIn",
+    "description": "A Windows study timer for focused sessions with ChatGPT and Claude.",
+    "stack": "Windows · Productivity"
+  },
+  {
+    "repo": "Wabb",
+    "title": "Wabb",
+    "description": "A habit calendar with private accounts and cross-device syncing.",
+    "stack": "Web · Supabase",
+    "demo": "https://mashrafeearyan.github.io/Wabb/"
+  },
+  {
+    "repo": "CUDA-Neural-Network-Engine",
+    "title": "CUDA Neural Network Engine",
+    "description": "A from-scratch neural network engine with custom matrix operations and CUDA-accelerated matrix multiplication.",
+    "stack": "C++ · CUDA"
+  },
+  {
+    "repo": "CrabShell",
+    "title": "CrabShell",
+    "description": "A simple Rust terminal for running commands and navigating directories.",
+    "stack": "Rust"
+  },
+  {
+    "repo": "CampCrunch",
+    "title": "CampCrunch",
+    "description": "A university dining application.",
+    "stack": "Mobile · Full-stack"
+  },
+  {
+    "repo": "Friday",
+    "title": "Friday",
+    "description": "A personal AI assistant project combining computer automation and other AI capabilities.",
+    "stack": "AI agents"
+  },
+  {
+    "repo": "6-Degrees",
+    "title": "6 Degrees",
+    "description": "A professional networking app based on skills, experiences, and career goals.",
+    "stack": "Mobile"
+  },
+  {
+    "repo": "ChexsaChat",
+    "title": "ChexsaChat",
+    "description": "A mobile chat application using React Native, Zustand, and Appwrite.",
+    "stack": "React Native · Appwrite"
+  },
+  {
+    "repo": "google-job-watcher",
+    "title": "Google Job Watcher",
+    "description": "A Python program that emails an alert when a Google Careers page displays an Apply button.",
+    "stack": "Python"
+  }
+]

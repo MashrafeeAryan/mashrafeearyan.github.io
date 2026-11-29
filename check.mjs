@@ -25,4 +25,7 @@ const homepage=await readFile(path.join(root,'index.html'),'utf8');
 if(!homepage.includes('id="experience"')||(homepage.match(/class="experience-row"/g)||[]).length!==6)throw Error('Homepage experience timeline missing entries');
 const blogIndex=await readFile(path.join(root,'blogs/index.html'),'utf8');
 for(const p of posts){if(!blogIndex.includes('href="'+p.slug+'/'))throw Error('Missing blog article '+p.slug);}
+const projectPage=await readFile(path.join(root,'projects/index.html'),'utf8');
+if(!projectPage.includes('class="project-list"')||projectPage.includes('http-equiv="refresh"'))throw Error('Project index not generated');
+for(const file of pages){const html=await readFile(path.join(root,file),'utf8');if(!/<a href="[^"]*projects\/"[^>]*>projects<\/a>/.test(html)||/LeetCode ↗/.test(html))throw Error('Incorrect navigation or footer '+file);}
 console.log('Verified '+pages.length+' pages and '+count+' local links.');

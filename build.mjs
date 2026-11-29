@@ -2,6 +2,8 @@
 import {readFile,writeFile,mkdir} from 'node:fs/promises';
 import {dirname} from 'node:path';
 import {renderBlogPages} from './blogs.mjs';
+import {renderProjects} from './projects.mjs';
+const projects=JSON.parse(await readFile(new URL('./projects.json',import.meta.url),'utf8'));
 const posts=JSON.parse(await readFile(new URL('./blog-posts.json',import.meta.url),'utf8'));
 const data=JSON.parse(await readFile(new URL('./portfolio.json',import.meta.url),'utf8'));
 const experience = [
@@ -99,11 +101,11 @@ function renderTimeline(experience){
 function render(data){
  const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const external=(label,url)=>`<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(label)} ↗</a>`;
- const navItems=[['home',''],['blogs','blogs/'],['why','why/'],['what','what/']];
+ const navItems=[['home',''],['blogs','blogs/'],['why','why/'],['what','what/'],['projects','projects/']];
  const page=(title,desc,body,prefix='',active='what',extra='')=>`<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#edf0f3"><title>${esc(title)}</title><meta name="description" content="${esc(desc)}"><link rel="stylesheet" href="${prefix}styles.css?v=${active==='home'?'editorial-blue-timeline-sizing':active==='blogs'?'editorial-blog-v1':'editorial-blue'}"><script src="${prefix}app.js?v=editorial-blue" defer></script>${extra}</head>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#edf0f3"><title>${esc(title)}</title><meta name="description" content="${esc(desc)}"><link rel="stylesheet" href="${prefix}styles.css?v=${active==='home'?'editorial-blue-timeline-sizing':active==='blogs'?'editorial-blog-v1':active==='projects'?'editorial-projects-v1':'editorial-blue'}"><script src="${prefix}app.js?v=editorial-blue" defer></script>${extra}</head>
 <body><a class="skip-link" href="#main">Skip to content</a><header class="topbar"><nav class="primary-nav wrap" aria-label="Main navigation">${navItems.map(([label,path])=>`<a href="${prefix||'./'}${path}"${label===active?' aria-current="page"':''}>${label}</a>`).join('')}</nav></header>
-<main id="main" class="wrap page">${body}</main><footer><div class="wrap">${external('GitHub','https://github.com/MashrafeeAryan')}${external('LinkedIn','https://www.linkedin.com/in/mashrafeearyan/')}${external('LeetCode','https://github.com/MashrafeeAryan/LeetCode')}</div></footer></body></html>\n`;
+<main id="main" class="wrap page">${body}</main><footer><div class="wrap">${external('GitHub','https://github.com/MashrafeeAryan')}${external('LinkedIn','https://www.linkedin.com/in/mashrafeearyan/')}</div></footer></body></html>\n`;
  const heading=(name,aside='')=>`<div class="heading"><h1>${esc(name)}</h1>${aside?`<span class="micro">${esc(aside)}</span>`:''}</div>`;
  const links=c=>c.links.length?`<div class="refs">${c.links.map(([label,url])=>external(label,url)).join('')}</div>`:'';
  const result={};
@@ -116,7 +118,7 @@ function render(data){
  const cases=s.cases.map((c,i)=>`<article class="case-card" id="case-${i+1}" data-group="${esc(c.group||'all')}"><div class="case-meta"><span>${esc(c.org)}</span><span>${esc(c.status)}</span></div><h2>${esc(c.title)}</h2><p>${esc(c.summary)}</p><ul class="tags" aria-label="Technologies">${c.tags.map(t=>`<li>${esc(t)}</li>`).join('')}</ul><details><summary>Read the case study</summary><div class="case-story"><h3>The problem</h3><p>${esc(c.problem)}</p><h3>What I did</h3><p>${esc(c.contribution)}</p><h3>Outcome &amp; status</h3><p>${esc(c.result)}</p></div></details>${links(c)}</article>`).join('');
  result[s.id+'/index.html']=page(s.name+' — Mashrafee Aryan',s.intro,`<a class="back-link" href="../what/">← All work</a>`+heading(s.name)+`<p class="prose section-intro">${esc(s.intro)}</p><nav class="section-nav" aria-label="Portfolio sections">${data.sections.map(o=>`<a href="../${esc(o.id)}/"${o.id===s.id?' aria-current="page"':''}>${esc(o.name)}</a>`).join('')}</nav>${filters}<div class="case-grid">${cases}</div>${s.cases.some(c=>c.links.some(([,url])=>url.includes('/pull/')))?`<p class="source-note">PR statuses checked ${esc(data.checked)}. Follow each PR for the latest review and merge state.</p>`:''}`,'../','what');
  }
- result['projects/index.html']=page('Chexsa AI — Mashrafee Aryan','Explore the Chexsa AI project.',heading('Chexsa AI')+`<p><a href="../chexsa/">Open the Chexsa AI page →</a></p>`,'../','what','<meta http-equiv="refresh" content="0;url=../chexsa/"><link rel="canonical" href="../chexsa/">');
+ result['projects/index.html']=page('Projects — Mashrafee Aryan','Things I build.',renderProjects(projects,esc),'../','projects');
  return result;
 }
 const pages=render(data);

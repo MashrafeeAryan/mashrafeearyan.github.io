@@ -7,7 +7,7 @@ export function renderBlogPages(posts,page,esc){
  const sorted=[...posts].sort((a,b)=>b.date.localeCompare(a.date));
  const out={};
  const list=sorted.map(p=>`<article class="blog-item"><a class="blog-thumbnail" href="${esc(p.slug)}/" tabindex="-1" aria-hidden="true">${logo(p,'../')}</a><div><div class="blog-meta"><span>${esc(categories[p.category].label)}</span><time datetime="${esc(p.date)}">${date(p.date)}</time></div><h2><a href="${esc(p.slug)}/">${esc(p.title)}</a></h2><p>${esc(p.summary)}</p><a class="blog-read" href="${esc(p.slug)}/">Read article <span aria-hidden="true">→</span></a></div></article>`).join('');
- out['blogs/index.html']=page('Blogs — Mashrafee Aryan','Notes on open-source work.',`<div class="heading blog-heading"><h1>Blogs</h1><span class="micro">Newest first</span></div><p class="blog-intro">Notes on my open-source work.</p><section class="blog-list" aria-label="Articles">${list||'<p>No articles yet.</p>'}</section>`,'../','blogs');
+ out['blogs/index.html']=page('Blogs — Mashrafee Aryan','Notes on open-source work.',`<div class="heading blog-heading"><h1>Blogs</h1><span class="micro">Newest first</span></div><p class="blog-intro">Things I love to write about.</p><section class="blog-list" aria-label="Articles">${list||'<p>No articles yet.</p>'}</section>`,'../','blogs');
  for(const p of sorted){
   const content=p.sections.map(s=>{const h=s.level||2;return `<h${h}>${esc(s.heading)}</h${h}>`+s.blocks.map(b=>b.type==='code'?`<pre><code>${esc(b.text)}</code></pre>`:`<p>${inline(b.text)}</p>`).join('')}).join('');
   const source=p.source?`<div class="article-source"><a href="${esc(p.source)}" target="_blank" rel="noopener noreferrer">View the pull request on GitHub ↗</a></div>`:'';
