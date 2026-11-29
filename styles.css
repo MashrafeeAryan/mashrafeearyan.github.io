@@ -67,7 +67,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:24px}
 
 /* Compact alternating experience timeline. */
 .experience{margin-top:42px;border-top:1px solid var(--rule);padding-top:18px}
-.experience>h2{font:400 25px/1.2 var(--serif);margin:0 0 17px}
+.experience>h2{font:400 30px/1.2 var(--serif);margin:0 0 17px}
 .experience-list{list-style:none;padding:0;margin:0 auto;position:relative;max-width:760px}
 .experience-list::before{content:'';position:absolute;left:50%;top:12px;bottom:20px;width:1px;background:#91a7ba}
 .experience-row{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:38px;align-items:start;padding:7px 0 13px}
@@ -76,26 +76,26 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:24px}
 .experience-row:nth-child(even)::after{left:auto;right:50%}
 .experience-entry{grid-column:2;text-align:left;min-width:0;padding-left:5px}
 .experience-row:nth-child(even) .experience-entry{grid-column:1;text-align:right;padding:0 5px 0 0}
-.experience-date{display:block;font:12px/1.4 var(--mono);color:var(--muted);margin:0 0 4px}
-.experience-entry h3{font:400 21px/1.22 var(--serif);letter-spacing:-.01em;overflow-wrap:anywhere}
+.experience-date{display:block;font:13px/1.4 var(--mono);color:var(--muted);margin:0 0 4px}
+.experience-entry h3{font:400 23px/1.22 var(--serif);letter-spacing:-.01em;overflow-wrap:anywhere}
 .experience-arrow{font:11px var(--mono);color:var(--accent)}
-.experience-role{font:15px/1.35 var(--serif);color:var(--muted);margin-top:3px}
+.experience-role{font:17px/1.35 var(--serif);color:var(--muted);margin-top:3px}
 .experience-logos{display:flex;align-items:center;justify-content:flex-start;flex-wrap:wrap;gap:9px;margin-bottom:6px}
 .experience-logos img{display:block;width:auto;height:25px;max-width:82px;object-fit:contain}
 .experience-logos img[alt="Apache Arrow"]{max-width:34px}
-.experience-logos img[alt="CampCrunch"]{height:58px;max-width:180px}
+.experience-logos img[alt="CampCrunch"]{height:75px;max-width:180px}
 .experience-logos img[alt="NVIDIA"]{height:34px;max-width:112px}
 .experience-logos img[alt="Ma Research Lab"]{height:38px;max-width:55px}
 .experience-logos img[alt="Break Through Tech"]{height:36px;max-width:86px;mix-blend-mode:multiply}
 .experience-row:nth-child(even) .experience-logos{justify-content:flex-end}
 @media(max-width:650px){
  .experience{margin-top:32px;padding-top:16px}
- .experience>h2{font-size:23px;margin-bottom:14px}
+ .experience>h2{font-size:28px;margin-bottom:14px}
  .experience-list::before{left:7px}
  .experience-row{grid-template-columns:minmax(0,1fr);padding:7px 0 14px 25px;column-gap:0}
  .experience-row::before{left:7px}
  .experience-row::after,.experience-row:nth-child(even)::after{left:7px;right:auto;width:18px}
  .experience-entry,.experience-row:nth-child(even) .experience-entry{grid-column:1;text-align:left;padding:0 0 0 5px}
  .experience-row:nth-child(even) .experience-logos{justify-content:flex-start}
- .experience-entry h3{font-size:20px}
+ .experience-entry h3{font-size:22px}
 }
