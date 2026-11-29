@@ -46,14 +46,14 @@ const experience = [
 ];
 function renderTimeline(experience){
  const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
- return `<section class="experience" id="experience" aria-labelledby="experience-title"><h2 id="experience-title">Experience</h2><ol class="experience-list">${experience.map(e=>`<li class="experience-row"><span class="experience-date">${esc(e.date)}</span><div class="experience-entry"><h3>${e.href?`<a href="${esc(e.href)}">${esc(e.name)} <span class="experience-arrow" aria-hidden="true">↗</span></a>`:esc(e.name)}</h3><p class="experience-role">${esc(e.role)}</p><p class="experience-description">${esc(e.description)}</p></div></li>`).join('')}</ol></section>`;
+ return `<section class="experience" id="experience" aria-labelledby="experience-title"><h2 id="experience-title">Experience</h2><ol class="experience-list">${experience.map(e=>`<li class="experience-row"><div class="experience-entry"><span class="experience-date">${esc(e.date)}</span><h3>${e.href?`<a href="${esc(e.href)}">${esc(e.name)} <span class="experience-arrow" aria-hidden="true">↗</span></a>`:esc(e.name)}</h3><p class="experience-role">${esc(e.role)}</p><p class="experience-description">${esc(e.description)}</p></div></li>`).join('')}</ol></section>`;
 }
 function render(data){
  const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const external=(label,url)=>`<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(label)} ↗</a>`;
  const navItems=[['home',''],['blogs','blogs/'],['why','why/'],['what','what/']];
  const page=(title,desc,body,prefix='',active='what',extra='')=>`<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#edf0f3"><title>${esc(title)}</title><meta name="description" content="${esc(desc)}"><link rel="stylesheet" href="${prefix}styles.css?v=${active==='home'?'editorial-blue-experience':'editorial-blue'}"><script src="${prefix}app.js?v=editorial-blue" defer></script>${extra}</head>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#edf0f3"><title>${esc(title)}</title><meta name="description" content="${esc(desc)}"><link rel="stylesheet" href="${prefix}styles.css?v=${active==='home'?'editorial-blue-timeline':'editorial-blue'}"><script src="${prefix}app.js?v=editorial-blue" defer></script>${extra}</head>
 <body><a class="skip-link" href="#main">Skip to content</a><header class="topbar"><nav class="primary-nav wrap" aria-label="Main navigation">${navItems.map(([label,path])=>`<a href="${prefix||'./'}${path}"${label===active?' aria-current="page"':''}>${label}</a>`).join('')}</nav></header>
 <main id="main" class="wrap page">${body}</main><footer><div class="wrap">${external('GitHub','https://github.com/MashrafeeAryan')}${external('LinkedIn','https://www.linkedin.com/in/mashrafeearyan/')}${external('LeetCode','https://github.com/MashrafeeAryan/LeetCode')}</div></footer></body></html>\n`;
  const heading=(name,aside='')=>`<div class="heading"><h1>${esc(name)}</h1>${aside?`<span class="micro">${esc(aside)}</span>`:''}</div>`;
