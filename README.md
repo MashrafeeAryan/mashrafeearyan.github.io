@@ -1,43 +1,12 @@
-# Just breathe.
+# Mashrafee Aryan — personal website
 
-A static personal portfolio with a midnight-blue and warm-brown theme, the original puppy and typing headline, and centered home / blogs / why / what navigation. The seven original work sections are available from the what page.
-
-## Pages
-
-- GPU Computing: NVIDIA MatX, AMD Iris, CUDA Neural Network Engine, RunOnGPU
-- C++: CUDA Neural Network Engine, mdspan tensor views, Parquet compression
-- AI & ML: Microsoft × Cornell Break Through Tech / Pulse2BP and neural-network learning
-- Rust: CrabShell
-- MLH: Apache Arrow / Parquet contributions
-- Chexsa AI: browser agent, voice mode, and ongoing Windows desktop integration
-- Research: ASU contact-angle work and the RSC review publication
-
-The seven pages contain 19 entries, including projects featured in more than one relevant section. LeetCode practice links to the public practice repository in the footer.
+A soft blue-gray editorial portfolio with centered home / blogs / why / what navigation, a portrait and a text-first work archive. Existing work categories and case studies retain their URLs and content in `portfolio.json`.
 
 ## Edit and build
 
-Content lives in `portfolio.json`. Update titles, problem statements, contributions, outcomes, links, and PR statuses there. Then run:
-
-```sh
-node build.mjs
-node check.mjs
-```
-
-The generator writes the homepage, blogs, why, what, seven work pages, and the legacy projects redirect. Commit the generated HTML along with the source. No dependencies or build service are needed for hosting. `app.js` adds typing, pointer tilt, and GPU-page filters. Navigation, case studies, and links work without JavaScript.
-
-To preview locally:
-
-```sh
-python -m http.server 8080
-```
+Edit the content in `portfolio.json`, or the page templates in `build.mjs`. Run `node build.mjs` and `node check.mjs`. Commit the generated HTML together with source changes. No dependencies or build service are required.
 
 GitHub Pages serves `main` from the repository root at https://mashrafeearyan.github.io/bruhhhh/.
-
-## Add another section
-
-Add an entry to `portfolio.json` with a unique id, name, accent, intro, image, and cases, then rerun the generator. The what page lists additional items automatically. Each case has a problem, contribution, result, and optional public links.
-
-Homepage GPU, Rust, and MLH artwork currently uses `assets/objects.png`, a transparent sprite sheet. AI, Projects, and Research have separate transparent images. Motion is CSS/JavaScript applied to rendered artwork, rather than WebGL models. Reduced-motion preferences are respected.
 
 ## Content and evidence
 
@@ -54,24 +23,4 @@ Performance claims are scoped to their source: the 704× CUDA result is a projec
 
 The publication is listed separately from the ASU internship. The original résumé PDF, phone number, and email have not been uploaded.
 
-## Artwork
-
-Assets were made with OpenAI's built-in image generation tool:
-
-- `assets/dog.png`: background removal from the supplied puppy photo, preserving its identity and fur with alpha transparency.
-- `assets/objects.png`: NVIDIA GPU, orange Rust crab, colorful MLH badge on a transparent sheet.
-- `assets/ai.png`: polished ice-blue glass neural-network sculpture, silver filaments, transparent background.
-- `assets/projects.png`: silver/lavender 3D developer folder with floating code tiles, transparent background.
-- `assets/research.png`: white ceramic and silver microscope with violet glass, transparent background.
-
-New icon prompts requested a centered individual object, ample clear padding, restrained rim lighting, no floor, no cast shadow, no words, and actual alpha transparency. Case-study graphics are illustrative interface diagrams, not measured experimental plots.
-
-## Validation
-
-`node check.mjs` verifies local links, generated-page structure, asset references, and required case-study fields. Desktop and 390px mobile checks covered section navigation, case-study expansion, and NVIDIA/AMD filtering. The site has no analytics, account system, or backend.
-
-- `assets/cpp.png`: blue beveled 3D hexagonal C++ badge on alpha transparency, generated with the built-in image generation tool.
-
-The generic Projects section has been replaced by Chexsa AI. Old `/projects/` links redirect to `/chexsa/`. CampCrunch is no longer a homepage section; RunOnGPU remains under GPU Computing.
-
-- `assets/chexsa.png`: white ceramic AI robot head with lavender eyes on alpha transparency, generated with the built-in image generation tool.
+The original artwork is retained in assets but is not displayed in the new layout. The homepage portrait is the user-supplied image.
