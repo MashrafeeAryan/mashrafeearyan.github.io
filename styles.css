@@ -152,3 +152,10 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:24px}
 /* Homepage focus areas: compact bullets with the same editorial typography. */
 .intro-focus{margin:6px 0 19px;padding-left:1.25em}
 .intro-focus li+li{margin-top:3px}
+
+/* Open source: unframed project marks and names. */
+.opensource-list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:40px 24px;list-style:none;padding:20px 0;margin:0}
+.opensource-list li{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:15px;text-align:center;min-width:0}
+.opensource-list img{display:block;width:100%;max-width:152px;height:88px;object-fit:contain}
+.opensource-list h2{font:400 21px/1.3 var(--serif)}
+@media(max-width:650px){.opensource-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 18px}.opensource-list h2{font-size:19px}.primary-nav{height:auto;min-height:49px;padding-block:8px;flex-wrap:wrap;gap:4px 15px}}

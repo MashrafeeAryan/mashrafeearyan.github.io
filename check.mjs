@@ -3,7 +3,7 @@ import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 const root=path.dirname(fileURLToPath(import.meta.url));
 const data=JSON.parse(await readFile(path.join(root,'portfolio.json'),'utf8'));
-const pages=['index.html','blogs/index.html','why/index.html','what/index.html','projects/index.html',...data.sections.map(s=>s.id+'/index.html')];
+const pages=['index.html','blogs/index.html','why/index.html','what/index.html','projects/index.html','open-source/index.html',...data.sections.map(s=>s.id+'/index.html')];
 const posts=JSON.parse(await readFile(path.join(root,'blog-posts.json'),'utf8'));
 for(const p of posts)pages.push('blogs/'+p.slug+'/index.html');
 let count=0;
@@ -27,5 +27,5 @@ const blogIndex=await readFile(path.join(root,'blogs/index.html'),'utf8');
 for(const p of posts){if(!blogIndex.includes('href="'+p.slug+'/'))throw Error('Missing blog article '+p.slug);}
 const projectPage=await readFile(path.join(root,'projects/index.html'),'utf8');
 if(!projectPage.includes('class="project-list"')||projectPage.includes('http-equiv="refresh"'))throw Error('Project index not generated');
-for(const file of pages){const html=await readFile(path.join(root,file),'utf8');if(!/<a href="[^"]*projects\/"[^>]*>projects<\/a>/.test(html)||/LeetCode ↗/.test(html))throw Error('Incorrect navigation or footer '+file);}
+for(const file of pages){const html=await readFile(path.join(root,file),'utf8');if(!/<a href="[^"]*projects\/"[^>]*>projects<\/a>/.test(html)||!html.includes('>open source</a>')||/LeetCode ↗/.test(html))throw Error('Incorrect navigation or footer '+file);}
 console.log('Verified '+pages.length+' pages and '+count+' local links.');
