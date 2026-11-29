@@ -14,21 +14,21 @@ const experience = [
     "name": "Apache Arrow / Parquet",
     "role": "MLH × G-Research Software Engineering Fellow",
     "description": "Working on compression and reader/writer performance in Apache Arrow.",
-    "href": "mlh/"
+    "href": "open-source/parquet/"
   },
   {
     "date": "Aug 2026 – Present",
     "name": "NVIDIA MatX",
     "role": "Open-source contributor",
     "description": "Working on tensor APIs, CUDA and multi-GPU synchronization.",
-    "href": "gpu/"
+    "href": "open-source/matx/"
   },
   {
     "date": "Aug 2026 – Dec 2026",
     "name": "Microsoft × Break Through Tech",
     "role": "Machine Learning Fellow",
     "description": "Developing a machine learning pipeline for cuffless blood pressure estimation.",
-    "href": "ai/"
+    "href": "https://github.com/Break-Through-Tech/Microsoft-1A-educational-blood-pressure-estimation"
   },
   {
     "date": "Feb 2025 – Mar 2026",
@@ -41,7 +41,7 @@ const experience = [
     "name": "Ma Research Lab",
     "role": "System Integration Intern",
     "description": "Automating contact-angle measurement and experimental workflows.",
-    "href": "research/"
+    "href": "publications/"
   },
   {
     "date": "Mar 2024 – Dec 2024",
