@@ -2,18 +2,64 @@
 import {readFile,writeFile,mkdir} from 'node:fs/promises';
 import {dirname} from 'node:path';
 const data=JSON.parse(await readFile(new URL('./portfolio.json',import.meta.url),'utf8'));
+const experience = [
+  {
+    "date": "Sep 2026 – Present",
+    "name": "Apache Arrow / Parquet",
+    "role": "MLH Software Engineering Fellow",
+    "description": "Working on compression and reader/writer performance in Apache Arrow.",
+    "href": "mlh/"
+  },
+  {
+    "date": "Aug 2026 – Present",
+    "name": "NVIDIA MatX / AMD Iris",
+    "role": "Open-source contributor",
+    "description": "Working on tensor APIs, CUDA and multi-GPU synchronization.",
+    "href": "gpu/"
+  },
+  {
+    "date": "Aug 2026 – Present",
+    "name": "Microsoft × Cornell Break Through Tech",
+    "role": "AI Fellow",
+    "description": "Developing a machine learning pipeline for cuffless blood pressure estimation.",
+    "href": "ai/"
+  },
+  {
+    "date": "Feb 2025 – Mar 2026",
+    "name": "CampCrunch",
+    "role": "Lead Full-Stack Developer",
+    "description": "Built university dining data pipelines and led a four-developer team."
+  },
+  {
+    "date": "Jan 2025 – Present",
+    "name": "Arizona State University",
+    "role": "System Integration Intern",
+    "description": "Automating contact-angle measurement and experimental workflows.",
+    "href": "research/"
+  },
+  {
+    "date": "Mar 2024 – Dec 2024",
+    "name": "Excel Limited",
+    "role": "Software Engineering Intern",
+    "description": "Worked on machine learning training pipelines and application performance."
+  }
+];
+function renderTimeline(experience){
+ const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ return `<section class="experience" id="experience" aria-labelledby="experience-title"><h2 id="experience-title">Experience</h2><ol class="experience-list">${experience.map(e=>`<li class="experience-row"><span class="experience-date">${esc(e.date)}</span><div class="experience-entry"><h3>${e.href?`<a href="${esc(e.href)}">${esc(e.name)} <span class="experience-arrow" aria-hidden="true">↗</span></a>`:esc(e.name)}</h3><p class="experience-role">${esc(e.role)}</p><p class="experience-description">${esc(e.description)}</p></div></li>`).join('')}</ol></section>`;
+}
 function render(data){
  const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const external=(label,url)=>`<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(label)} ↗</a>`;
  const navItems=[['home',''],['blogs','blogs/'],['why','why/'],['what','what/']];
  const page=(title,desc,body,prefix='',active='what',extra='')=>`<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#edf0f3"><title>${esc(title)}</title><meta name="description" content="${esc(desc)}"><link rel="stylesheet" href="${prefix}styles.css?v=editorial-blue"><script src="${prefix}app.js?v=editorial-blue" defer></script>${extra}</head>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#edf0f3"><title>${esc(title)}</title><meta name="description" content="${esc(desc)}"><link rel="stylesheet" href="${prefix}styles.css?v=${active==='home'?'editorial-blue-experience':'editorial-blue'}"><script src="${prefix}app.js?v=editorial-blue" defer></script>${extra}</head>
 <body><a class="skip-link" href="#main">Skip to content</a><header class="topbar"><nav class="primary-nav wrap" aria-label="Main navigation">${navItems.map(([label,path])=>`<a href="${prefix||'./'}${path}"${label===active?' aria-current="page"':''}>${label}</a>`).join('')}</nav></header>
 <main id="main" class="wrap page">${body}</main><footer><div class="wrap">${external('GitHub','https://github.com/MashrafeeAryan')}${external('LinkedIn','https://www.linkedin.com/in/mashrafeearyan/')}${external('LeetCode','https://github.com/MashrafeeAryan/LeetCode')}</div></footer></body></html>\n`;
  const heading=(name,aside='')=>`<div class="heading"><h1>${esc(name)}</h1>${aside?`<span class="micro">${esc(aside)}</span>`:''}</div>`;
  const links=c=>c.links.length?`<div class="refs">${c.links.map(([label,url])=>external(label,url)).join('')}</div>`:'';
  const result={};
- result['index.html']=page('Mashrafee Aryan','Personal website of Mashrafee Aryan.',heading('Mashrafee Aryan','Mississippi, USA')+`<div class="intro"><img class="portrait" src="assets/portrait.jpg" alt="Portrait of Mashrafee Aryan" width="800" height="800"><div class="intro-copy"><p>I study computer engineering at the University of Southern Mississippi, with a minor in polymer science.</p><p>I contribute to open source, primarily working with <a href="mlh/">Apache Arrow</a>, <a href="gpu/">NVIDIA MatX, and AMD ROCm</a>.</p><p>I also work on personal projects and research. You can find more about <a href="what/">my work</a> and <a href="blogs/">my writing</a> here.</p><div class="contact"><span class="micro">Links:</span>${external('GitHub','https://github.com/MashrafeeAryan')}${external('LinkedIn','https://www.linkedin.com/in/mashrafeearyan/')}</div></div></div>`,'','home');
+ result['index.html']=page('Mashrafee Aryan','Personal website of Mashrafee Aryan.',heading('Mashrafee Aryan','Mississippi, USA')+`<div class="intro"><img class="portrait" src="assets/portrait.jpg" alt="Portrait of Mashrafee Aryan" width="800" height="800"><div class="intro-copy"><p>I study computer engineering at the University of Southern Mississippi, with a minor in polymer science.</p><p>I contribute to open source, primarily working with <a href="mlh/">Apache Arrow</a>, <a href="gpu/">NVIDIA MatX, and AMD ROCm</a>.</p><p>I also work on personal projects and research. You can find more about <a href="what/">my work</a> and <a href="blogs/">my writing</a> here.</p><div class="contact"><span class="micro">Links:</span>${external('GitHub','https://github.com/MashrafeeAryan')}${external('LinkedIn','https://www.linkedin.com/in/mashrafeearyan/')}</div></div></div>`+renderTimeline(experience),'','home');
  result['blogs/index.html']=page('Blogs — Mashrafee Aryan','Writing and notes.',heading('Blogs')+`<p class="prose">A place for things I'm learning, questions I'm thinking about, and ideas worth writing down.</p><p class="blog-empty">No posts published yet.</p>`,'../','blogs');
  result['why/index.html']=page('Why — Mashrafee Aryan','About this personal website.',heading('Why')+`<div class="prose"><p>I like figuring out how things work. Sometimes that means reading code; sometimes it means building something from scratch.</p><p>This website is for me as much as it is for anyone who finds it. A place to remember the things I've worked on, what I've learned, and what I want to explore next.</p></div>`,'../','why');
  result['what/index.html']=page('What — Mashrafee Aryan','Projects, contributions, research and experiments.',heading('What')+`<p class="work-intro">Projects, contributions, research and experiments. Some things appear in more than one section.</p><div class="work-layout"><nav class="work-menu" aria-label="Work index"><span class="micro">Index</span>${data.sections.map((s,i)=>`<a href="#work-${esc(s.id)}">${String(i+1).padStart(2,'0')} / ${esc(s.name)}</a>`).join('')}</nav><div>${data.sections.map(s=>`<section class="work-group" id="work-${esc(s.id)}"><h2><a href="../${esc(s.id)}/">${esc(s.name)} <span class="arrow">↗</span></a></h2><p>${esc(s.intro)}</p>${s.cases.map((c,i)=>`<details class="work-entry"><summary><h3>${esc(c.title)}</h3></summary><div class="org">${esc(c.org)}</div><p>${esc(c.summary)}</p>${links(c)}<div class="refs"><a href="../${esc(s.id)}/#case-${i+1}">Full case study ↗</a></div></details>`).join('')}</section>`).join('')}</div></div>`,'../','what');

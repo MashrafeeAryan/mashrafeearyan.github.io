@@ -64,3 +64,15 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:24px}
 .skip-link:focus{top:8px}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
 @media(max-width:650px){.wrap{width:calc(100% - 40px)}.primary-nav{gap:26px;height:49px}.page{padding:45px 0 55px}.heading{flex-wrap:wrap;gap:7px;margin-bottom:28px}.intro{grid-template-columns:1fr;gap:28px}.portrait{width:min(100%,272px)}.intro-copy,.prose{font-size:18px}.work-layout{grid-template-columns:1fr;gap:26px}.work-menu{position:static;display:flex;flex-wrap:wrap;gap:12px}.case-meta{flex-wrap:wrap}}
+
+/* Homepage experience timeline: each role has its own independent date range. */
+.experience{margin-top:64px;border-top:1px solid var(--rule);padding-top:24px}
+.experience>h2{font:400 35px/1.15 var(--serif);margin:0 0 18px}
+.experience-list{list-style:none;padding:0;margin:0}
+.experience-row{display:grid;grid-template-columns:195px minmax(0,1fr);gap:30px;border-bottom:1px solid var(--rule);padding:21px 0;align-items:start}
+.experience-date{font:12px/1.7 var(--mono);color:var(--muted);padding-top:5px}
+.experience-entry h3{font:400 23px/1.25 var(--serif)}
+.experience-arrow{font:12px var(--mono);color:var(--accent)}
+.experience-role{font:12px/1.6 var(--mono);color:var(--accent);margin-top:5px}
+.experience-description{font:17px/1.55 var(--serif);color:var(--muted);margin-top:5px}
+@media(max-width:650px){.experience{margin-top:42px;padding-top:20px}.experience>h2{font-size:30px}.experience-row{grid-template-columns:1fr;gap:6px;padding:18px 0}.experience-date{padding:0}.experience-entry h3{font-size:21px}}

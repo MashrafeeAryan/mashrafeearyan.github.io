@@ -19,4 +19,6 @@ for(const file of pages){
 }
 for(const s of data.sections)for(const c of s.cases)for(const f of ['title','problem','contribution','result'])if(!c[f])throw Error('Missing '+f);
 await stat(path.join(root,'assets','portrait.jpg'));
+const homepage=await readFile(path.join(root,'index.html'),'utf8');
+if(!homepage.includes('id="experience"')||(homepage.match(/class="experience-row"/g)||[]).length!==6)throw Error('Homepage experience timeline missing entries');
 console.log('Verified '+pages.length+' pages and '+count+' local links.');
