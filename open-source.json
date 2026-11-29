@@ -1,0 +1,114 @@
+[
+  {
+    "id": "matx",
+    "name": "NVIDIA MatX",
+    "repo": "NVIDIA/MatX",
+    "logo": "nvidia-blog.svg",
+    "prs": [
+      [
+        1309,
+        "Save multiple tensors to one MAT file",
+        "Open",
+        "Writing tensors one at a time overwrites the MAT file.",
+        "Collect named tensors in a dictionary and save them together."
+      ],
+      [
+        1275,
+        "Lightweight tensor header",
+        "Merged",
+        "Even simple tensor operations pulled in the full MatX header.",
+        "Add a smaller header for tensors and basic operations.",
+        "64.8% less compile time (29.19 s → 10.28 s median; one small CUDA source file, five runs on Tesla T4)."
+      ],
+      [
+        1265,
+        "Independent size and stride widths",
+        "Merged",
+        "Tensor sizes and strides had to use the same integer width.",
+        "Allow independent 32-bit or 64-bit sizes and strides while preserving existing build options."
+      ],
+      [
+        1227,
+        "mdspan and C++23 indexing",
+        "Merged",
+        "MatX lacked direct mdspan conversion and C++23 bracket indexing.",
+        "Add mdspan-based tensor views and multidimensional operator[] support."
+      ],
+      [
+        1224,
+        "NumPy-style einsum",
+        "Merged",
+        "Einsum required explicit batch labels and output notation.",
+        "Support ellipses for matching batch dimensions and infer the output when omitted."
+      ]
+    ]
+  },
+  {
+    "id": "parquet",
+    "name": "Apache Parquet",
+    "repo": "apache/arrow",
+    "logo": "parquet-blog.svg",
+    "prs": [
+      [
+        55577,
+        "Fast fixed-size-list reads",
+        "Draft",
+        "The general list reader does unnecessary work for fixed-size lists.",
+        "Use a fast path for regular non-null lists and fall back for unsupported data.",
+        "Up to 5.93× faster median reads in local benchmarks; reported speedups 1.90–5.93× across tested list sizes."
+      ],
+      [
+        55251,
+        "Fast fixed-size-list writes",
+        "Draft",
+        "Writing fixed-size lists creates temporary arrays for predictable levels.",
+        "Generate levels directly and cache reusable page levels while preserving byte-identical output.",
+        "Level caching: 1.30× faster for 10 million values and 1.32× for 100 million (median, cache on vs. off)."
+      ],
+      [
+        52580,
+        "Minimum compression savings for V2 pages",
+        "Merged",
+        "Parquet kept compression even when space savings were too small to justify decoding overhead.",
+        "Add an optional minimum savings threshold in C++ and Python, preserving the default behavior."
+      ],
+      [
+        52579,
+        "Minimum compression savings — initial draft",
+        "Closed · Draft",
+        "Small compression savings can cause unnecessary decoding overhead.",
+        "The initial draft introduced a configurable savings threshold; superseded by #52580."
+      ]
+    ]
+  },
+  {
+    "id": "dosbox-staging",
+    "name": "DOSBox Staging",
+    "repo": "dosbox-staging/dosbox-staging",
+    "logo": "dosbox-staging.svg",
+    "prs": [
+      [
+        4976,
+        "Externalize CGA color palettes",
+        "Merged",
+        "Most CGA palettes were hardcoded, making customization difficult.",
+        "Move palettes into named resource files and add reusable hex color parsing."
+      ]
+    ]
+  },
+  {
+    "id": "cloudstack",
+    "name": "Apache CloudStack",
+    "repo": "apache/cloudstack",
+    "logo": "cloudstack.svg",
+    "prs": [
+      [
+        14551,
+        "Stable management server IDs",
+        "Open",
+        "A restart could change a management server's ID and prevent agents from reconnecting.",
+        "Persist the ID, reuse it across components, and avoid stale offline records."
+      ]
+    ]
+  }
+]

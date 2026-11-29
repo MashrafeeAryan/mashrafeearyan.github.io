@@ -3,6 +3,8 @@ import {readFile,writeFile,mkdir} from 'node:fs/promises';
 import {dirname} from 'node:path';
 import {renderBlogPages} from './blogs.mjs';
 import {renderProjects} from './projects.mjs';
+import {renderOpenSource} from './open-source.mjs';
+const openSource=JSON.parse(await readFile(new URL('./open-source.json',import.meta.url),'utf8'));
 const projects=JSON.parse(await readFile(new URL('./projects.json',import.meta.url),'utf8'));
 const posts=JSON.parse(await readFile(new URL('./blog-posts.json',import.meta.url),'utf8'));
 const data=JSON.parse(await readFile(new URL('./portfolio.json',import.meta.url),'utf8'));
@@ -99,7 +101,7 @@ function render(data){
  const external=(label,url)=>`<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(label)} ↗</a>`;
  const navItems=[['home',''],['blogs','blogs/'],['why','why/'],['what','what/'],['projects','projects/'],['open source','open-source/']];
  const page=(title,desc,body,prefix='',active='what',extra='')=>`<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#edf0f3"><title>${esc(title)}</title><meta name="description" content="${esc(desc)}"><link rel="stylesheet" href="${prefix}styles.css?v=${active==='home'?'editorial-blue-intro-compact':active==='blogs'?'editorial-blog-v1':active==='projects'?'editorial-projects-v2':active==='open source'?'editorial-open-source-v2':'editorial-blue'}"><script src="${prefix}app.js?v=editorial-blue" defer></script>${extra}</head>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#edf0f3"><title>${esc(title)}</title><meta name="description" content="${esc(desc)}"><link rel="stylesheet" href="${prefix}styles.css?v=${active==='home'?'editorial-blue-intro-compact':active==='blogs'?'editorial-blog-v1':active==='projects'?'editorial-projects-v2':active==='open source'?'editorial-open-source-v3':'editorial-blue'}"><script src="${prefix}app.js?v=editorial-blue" defer></script>${extra}</head>
 <body><a class="skip-link" href="#main">Skip to content</a><header class="topbar"><nav class="primary-nav wrap" aria-label="Main navigation">${navItems.map(([label,path])=>`<a href="${prefix||'./'}${path}"${label===active?' aria-current="page"':''}>${label}</a>`).join('')}</nav></header>
 <main id="main" class="wrap page">${body}</main><footer><div class="wrap">${external('GitHub','https://github.com/MashrafeeAryan')}${external('LinkedIn','https://www.linkedin.com/in/mashrafeearyan/')}</div></footer></body></html>\n`;
  const heading=(name,aside='')=>`<div class="heading"><h1>${esc(name)}</h1>${aside?`<span class="micro">${esc(aside)}</span>`:''}</div>`;
@@ -115,7 +117,7 @@ function render(data){
  result[s.id+'/index.html']=page(s.name+' — Mashrafee Aryan',s.intro,`<a class="back-link" href="../what/">← All work</a>`+heading(s.name)+`<p class="prose section-intro">${esc(s.intro)}</p><nav class="section-nav" aria-label="Portfolio sections">${data.sections.map(o=>`<a href="../${esc(o.id)}/"${o.id===s.id?' aria-current="page"':''}>${esc(o.name)}</a>`).join('')}</nav>${filters}<div class="case-grid">${cases}</div>${s.cases.some(c=>c.links.some(([,url])=>url.includes('/pull/')))?`<p class="source-note">PR statuses checked ${esc(data.checked)}. Follow each PR for the latest review and merge state.</p>`:''}`,'../','what');
  }
  result['projects/index.html']=page('Projects — Mashrafee Aryan','Things I build.',renderProjects(projects,esc),'../','projects');
- result['open-source/index.html']=page('Open Source — Mashrafee Aryan','Open source projects.',"<div class=\"heading opensource-heading\"><h1>Open Source</h1></div><ul class=\"opensource-list\" aria-label=\"Open source projects\"><li><img src=\"../assets/logos/nvidia-blog.svg\" alt=\"\" width=\"88\" height=\"88\"><h2>NVIDIA MatX</h2></li><li><img src=\"../assets/logos/parquet-blog.svg\" alt=\"\" width=\"88\" height=\"88\"><h2>Apache Parquet</h2></li><li><img src=\"../assets/logos/dosbox-staging.svg\" alt=\"\" width=\"88\" height=\"88\"><h2>DOSBox Staging</h2></li><li><img src=\"../assets/logos/cloudstack.svg\" alt=\"\" width=\"88\" height=\"88\"><h2>Apache CloudStack</h2></li></ul>",'../','open source');
+ Object.assign(result,renderOpenSource(openSource,page,esc));
  return result;
 }
 const pages=render(data);

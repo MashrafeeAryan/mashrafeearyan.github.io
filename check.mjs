@@ -4,6 +4,8 @@ import {fileURLToPath} from 'node:url';
 const root=path.dirname(fileURLToPath(import.meta.url));
 const data=JSON.parse(await readFile(path.join(root,'portfolio.json'),'utf8'));
 const pages=['index.html','blogs/index.html','why/index.html','what/index.html','projects/index.html','open-source/index.html',...data.sections.map(s=>s.id+'/index.html')];
+const openSource=JSON.parse(await readFile(path.join(root,'open-source.json'),'utf8'));
+for(const r of openSource)pages.push('open-source/'+r.id+'/index.html');
 const posts=JSON.parse(await readFile(path.join(root,'blog-posts.json'),'utf8'));
 for(const p of posts)pages.push('blogs/'+p.slug+'/index.html');
 let count=0;
@@ -28,4 +30,5 @@ for(const p of posts){if(!blogIndex.includes('href="'+p.slug+'/'))throw Error('M
 const projectPage=await readFile(path.join(root,'projects/index.html'),'utf8');
 if(!projectPage.includes('class="project-list"')||projectPage.includes('http-equiv="refresh"'))throw Error('Project index not generated');
 for(const file of pages){const html=await readFile(path.join(root,file),'utf8');if(!/<a href="[^"]*projects\/"[^>]*>projects<\/a>/.test(html)||!html.includes('>open source</a>')||/LeetCode ↗/.test(html))throw Error('Incorrect navigation or footer '+file);}
+for(const r of openSource){const html=await readFile(path.join(root,'open-source',r.id,'index.html'),'utf8');if((html.match(/class="pr-card"/g)||[]).length!==r.prs.length)throw Error('Missing PR cards '+r.id);for(const pr of r.prs)if(!html.includes('https://github.com/'+r.repo+'/pull/'+pr[0]+'"'))throw Error('Missing PR link '+pr[0]);}
 console.log('Verified '+pages.length+' pages and '+count+' local links.');

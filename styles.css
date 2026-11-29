@@ -163,3 +163,18 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:24px}
 @media(max-width:650px){.opensource-heading h1{font-size:28px}.opensource-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 16px}.opensource-list h2{font-size:22px}.primary-nav{height:auto;min-height:49px;padding-block:8px;flex-wrap:wrap;gap:4px 15px}}
 
 .experience-logos img[alt="G-Research"]{width:138px;height:auto;max-width:138px;max-height:28px}
+
+/* Clickable open-source marks; compact repository pull-request archive. */
+.opensource-list li>a{display:flex;flex-direction:column;align-items:center;gap:10px;width:100%}
+.opensource-list a:hover h2{text-decoration:underline;text-underline-offset:4px;color:var(--accent)}
+.pr-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}
+.pr-card{background:transparent;border:1px solid var(--rule);padding:15px 17px;min-width:0}
+.pr-card-meta{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font:11px/1.4 var(--mono);color:var(--accent);margin-bottom:8px}
+.pr-card-meta a{text-decoration:underline;text-underline-offset:3px}
+.pr-card h2{font:400 23px/1.2 var(--serif);letter-spacing:-.015em;margin-bottom:9px}
+.pr-card p{font:16px/1.4 var(--serif);color:var(--muted);margin:4px 0}
+.pr-card p strong{font-weight:600;color:var(--ink)}
+.pr-card .pr-benchmark{margin-top:8px;padding-top:7px;border-top:1px solid var(--rule)}
+.pr-source{margin-top:19px;font:11px/1.6 var(--mono);color:var(--accent)}
+.pr-source a{text-decoration:underline;text-underline-offset:3px}
+@media(max-width:650px){.pr-list{grid-template-columns:1fr}.pr-card{padding:14px}.pr-card h2{font-size:22px}}
