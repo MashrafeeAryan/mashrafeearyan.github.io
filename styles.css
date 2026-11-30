@@ -210,3 +210,6 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:24px}
 .publication-entry p:not(.publication-meta){font:17px/1.5 var(--serif);color:var(--muted);margin-top:10px}
 .publication-authors strong{color:var(--ink)}
 .publication-doi a{text-decoration:underline;text-underline-offset:3px;color:var(--accent)}
+
+/* Blog tables and temporary figure slots. */
+.article-table{overflow-x:auto;margin:18px 0 24px}.article-table table{border-collapse:collapse;width:100%;font-size:.88em}.article-table th,.article-table td{border-bottom:1px solid var(--rule);padding:10px 12px;text-align:left;vertical-align:top}.article-placeholder{display:grid;place-items:center;min-height:150px;margin:20px 0;padding:16px;border:1px dashed var(--rule);text-align:center;font-size:.85em;color:inherit}

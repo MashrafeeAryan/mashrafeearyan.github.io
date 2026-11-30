@@ -85,5 +85,833 @@
         ]
       }
     ]
+  },
+  {
+    "slug": "your-face-gives-your-pulse-away",
+    "category": "pulse2bp",
+    "date": "2026-11-30",
+    "title": "Your Face Gives Your Pulse Away",
+    "summary": "Blood pressure monitors are widely available. But if I am sitting at my laptop and want to check my blood pressure, I still need to go get one. Well, I can get an apple watch but too broke for that.",
+    "sections": [
+      {
+        "heading": "",
+        "blocks": [
+          {
+            "type": "rich",
+            "runs": [
+              {
+                "text": "Microsoft × Break Through Tech AI Studio Project",
+                "italic": true
+              }
+            ]
+          },
+          {
+            "type": "rich",
+            "runs": [
+              {
+                "text": "Blood pressure monitors are widely available. But if I am sitting at my laptop and want to check my blood pressure, I still need to go get one."
+              }
+            ]
+          },
+          {
+            "type": "rich",
+            "runs": [
+              {
+                "text": "Well, I can get an apple watch but too broke for that."
+              }
+            ]
+          },
+          {
+            "type": "rich",
+            "runs": [
+              {
+                "text": "But, I already have a camera right in front of me. Could we use that?"
+              }
+            ]
+          },
+          {
+            "type": "rich",
+            "runs": [
+              {
+                "text": "So we built Pulse2BP to see how far we could get with a camera and a pulse signal."
+              }
+            ]
+          },
+          {
+            "type": "rich",
+            "runs": [
+              {
+                "text": "We are really grateful to "
+              },
+              {
+                "text": "Wee Hyong, our",
+                "url": "https://www.linkedin.com/in/weehyongtok/"
+              },
+              {
+                "text": " Microsoft challenge advisor, and "
+              },
+              {
+                "text": "Anshul Rehpade",
+                "url": "https://www.linkedin.com/in/anshul-rehpade-745763210/"
+              },
+              {
+                "text": ", our mentor for guiding us through this project."
+              }
+            ]
+          },
+          {
+            "type": "rich",
+            "runs": [
+              {
+                "text": "I’m really grateful for the team that made this project possible. Our team members were Clarisse Iradukunda, Hir Bhatt, Mashrafee Aryan, Sofial Alvazzi, Sushmita Musunuri, Vanesa Aguay Guerra, Zaina Qadan, and Omar Soltan."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "heading": "About the dataset",
+        "level": 2,
+        "blocks": [
+          {
+            "type": "rich",
+            "runs": [
+              {
+                "text": "Before we got to the camera, we divided the project into questions. First question was: If we already had someone’s pulse, could we estimate their blood pressure?"
+              }
+            ]
+          },
+          {
+            "type": "rich",
+            "runs": [
+              {
+                "text": "We started with recordings that had both. A fingertip sensor recorded the pulse while blood pressure was measured at the same time. We used the "
+              },
+              {
+                "text": "UCI Cuff-Less Blood Pressure Estimation dataset",
+                "url": "https://archive.ics.uci.edu/dataset/340/cuff+less+blood+pressure+estimation"
+              },
+              {
+                "text": "."
+              }
+            ]
+          },
+          {
+            "type": "rich",
+            "runs": [
+              {
+                "text": "The pulse signal is called PPG. Every time our heart beats, the amount of blood in our fingertip changes a little. The sensor uses light to pick up that change."
+              }
+            ]
+          },
+          {
+            "type": "rich",
+            "runs": [
+              {
+                "text": "Here is an example of what dataset looks like. (this is after cleaning it a little bit)"
+              }
+            ]
+          },
+          {
+            "type": "table",
+            "rows": [
+              [
+                "Time",
+                "Fingertip pulse (PPG)",
+                "Arterial pressure (mmHg)"
+              ],
+              [
+                "0 ms",
+                "1.7595",
+                "67.06"
+              ],
+              [
+                "8 ms",
+                "1.7185",
+                "69.36"
+              ],
+              [
+                "16 ms",
+                "1.6843",
+                "75.37"
+              ]
+            ]
+          },
+          {
+            "type": "rich",
+            "runs": [
+              {
+                "text": "Three readings look like a few decimals. Plot a few seconds of them and you start to see little hills."
+              }
+            ]
+          },
+          {
+            "type": "rich",
+            "runs": [
+              {
+                "text": "Each hill is a heartbeat. An example of that would be the plot here:"
+              }
+            ]
+          },
+          {
+            "type": "placeholder",
+            "number": 1,
+            "text": "Pulse waveform example"
+          }
+        ]
+      },
+      {
+        "heading": "Preparing the dataset",
+        "level": 2,
+        "blocks": [
+          {
+            "type": "rich",
+            "runs": [
+              {
+                "text": "First w"
+              },
+              {
+                "text": "e cut the pulse and blood pressure recordings at the same spots. We called each 30-second piece a window. We chose this window because it seemed to work best when we varied the window size."
+              }
+            ]
+          },
+          {
+            "type": "rich",
+            "runs": [
+              {
+                "text": "Each window gave us 3,750 readings from each signal. (USUALLY) We used the same length each time so the model always had the same amount of pulse to work with."
+              }
+            ]
+          },
+          {
+            "type": "rich",
+            "runs": [
+              {
+                "text": "This is an example waveform of whole recoding and the 30seconds is just a window of that recording as you can see"
+              }
+            ]
+          },
+          {
+            "type": "placeholder",
+            "number": 2,
+            "text": "Full recording and 30-second window"
+          }
+        ]
+      },
+      {
+        "heading": "",
+        "level": 3,
+        "blocks": []
+      },
+      {
+        "heading": "Second question we had to address: Does that look like a pulse?",
+        "level": 3,
+        "blocks": [
+          {
+            "type": "placeholder",
+            "number": 3,
+            "text": "Thinking about the waveform"
+          },
+          {
+            "type": "rich",
+            "runs": [
+              {
+                "text": "This is me thinking what this waveform means",
+                "italic": true
+              }
+            ]
+          },
+          {
+            "type": "rich",
+            "runs": [
+              {
+                "text": "Some windows had missing numbers. Other windows pulse signals were almost in a straight line. So, we skipped those."
+              }
+            ]
+          },
+          {
+            "type": "rich",
+            "runs": [
+              {
+                "text": "First, we checked if the line moved at all. A pulse usually looks like a row of little hills. If the line stayed almost at the same height for 30 seconds, we skipped that part. We used a number called "
+              },
+              {
+                "text": "standard deviation",
+                "bold": true
+              },
+              {
+                "text": " to check how much the height changed. If standard deviation was "
+              },
+              {
+                "text": "0.001, it means",
+                "bold": true
+              },
+              {
+                "text": " the line was almost flat."
+              }
+            ]
+          },
+          {
+            "type": "rich",
+            "runs": [
+              {
+                "text": "An example of a waveform with standard deviation <0.001:"
+              }
+            ]
+          },
+          {
+            "type": "placeholder",
+            "number": 4,
+            "text": "Nearly flat waveform"
+          },
+          {
+            "type": "rich",
+            "runs": [
+              {
+                "text": "Now what if the waveform was too noisy?"
+              }
+            ]
+          },
+          {
+            "type": "rich",
+            "runs": [
+              {
+                "text": "Noise is like an extra movement in the recording. A clean pulse recording should look like row of little hills. These are two real 30-second windows from our dataset. Look around "
+              },
+              {
+                "text": "16 seconds",
+                "bold": true
+              },
+              {
+                "text": " in the bottom graph. The line drops suddenly that’s why it is noisy data"
+              }
+            ]
+          },
+          {
+            "type": "placeholder",
+            "number": 5,
+            "text": "Clean and noisy pulse windows"
+          },
+          {
+            "type": "rich",
+            "runs": [
+              {
+                "text": "To determine what pulse signal is noisy we had to do a few things. First we looked at speed. It means how often a hill repeats. If you see two hills in one second, that’s "
+              },
+              {
+                "text": "2 hertz (Hz)",
+                "bold": true
+              },
+              {
+                "text": ". One hertz means one full up-and-down cycle per second."
+              }
+            ]
+          },
+          {
+            "type": "rich",
+            "runs": [
+              {
+                "text": "We started with "
+              },
+              {
+                "text": "30 seconds of pulse readings",
+                "bold": true
+              },
+              {
+                "text": ". The sensor took "
+              },
+              {
+                "text": "125 readings per second",
+                "bold": true
+              },
+              {
+                "text": ", so we looked at "
+              },
+              {
+                "text": "256 readings at a time",
+                "bold": true
+              },
+              {
+                "text": ". That’s about two seconds. We call each little two-second piece a "
+              },
+              {
+                "text": "chunk",
+                "bold": true
+              },
+              {
+                "text": "."
+              }
+            ]
+          },
+          {
+            "type": "rich",
+            "runs": [
+              {
+                "text": "For each chunk, the computer made simple waves to compare with the recording. One wave went up and down "
+              },
+              {
+                "text": "once",
+                "bold": true
+              },
+              {
+                "text": " in those two seconds. That’s about "
+              },
+              {
+                "text": "0.5 Hz",
+                "bold": true
+              },
+              {
+                "text": ". Another went up and down "
+              },
+              {
+                "text": "four times",
+                "bold": true
+              },
+              {
+                "text": " in those two seconds. Four divided by two gives us about "
+              },
+              {
+                "text": "2 Hz",
+                "bold": true
+              },
+              {
+                "text": ". The computer tried a whole set of speeds this way."
+              }
+            ]
+          },
+          {
+            "type": "rich",
+            "runs": [
+              {
+                "text": "When a wave’s ups and downs lined up well with the recording, that speed got a high score. We did this for every chunk, then averaged the scores for each speed across the full 30 seconds. That’s "
+              },
+              {
+                "text": "Welch’s method",
+                "bold": true
+              },
+              {
+                "text": "."
+              }
+            ]
+          },
+          {
+            "type": "rich",
+            "runs": [
+              {
+                "text": "Finally, we added up the scores from "
+              },
+              {
+                "text": "0.5 to 8 Hz",
+                "bold": true
+              },
+              {
+                "text": ", the range we chose to capture the beat and the faster changes that give each hill its shape. Then we compared that sum with the total across all speeds."
+              }
+            ]
+          },
+          {
+            "type": "rich",
+            "runs": [
+              {
+                "text": "If the scores added up to "
+              },
+              {
+                "text": "10",
+                "bold": true
+              },
+              {
+                "text": " and "
+              },
+              {
+                "text": "7",
+                "bold": true
+              },
+              {
+                "text": " came from our range, that’s "
+              },
+              {
+                "text": "70%",
+                "bold": true
+              },
+              {
+                "text": ", so we kept the window. If less than "
+              },
+              {
+                "text": "60%",
+                "bold": true
+              },
+              {
+                "text": " came from our range, we skipped the whole 30 seconds."
+              }
+            ]
+          },
+          {
+            "type": "rich",
+            "runs": [
+              {
+                "text": "What about the windows we kept? They could still have a little slow drift or fast shaking. So we cleaned them up before measuring the pulse."
+              }
+            ]
+          },
+          {
+            "type": "rich",
+            "runs": [
+              {
+                "text": "We used a "
+              },
+              {
+                "text": "filter",
+                "bold": true
+              },
+              {
+                "text": ". Think of it like a volume knob for the line. We turned down movements that were slower than "
+              },
+              {
+                "text": "0.5 Hz",
+                "bold": true
+              },
+              {
+                "text": " or faster than "
+              },
+              {
+                "text": "8 Hz",
+                "bold": true
+              },
+              {
+                "text": ", using the same range we just checked."
+              }
+            ]
+          },
+          {
+            "type": "rich",
+            "runs": [
+              {
+                "text": "Look near "
+              },
+              {
+                "text": "16 seconds",
+                "bold": true
+              },
+              {
+                "text": " in the top graph. There’s a sharp jump. The bottom graph shows the same recording after filtering. The jump is smaller, and the little hills are still there. Now it’s easier to measure how long each hill takes to rise."
+              }
+            ]
+          },
+          {
+            "type": "placeholder",
+            "number": 6,
+            "text": "Before and after filtering"
+          },
+          {
+            "type": "rich",
+            "runs": [
+              {
+                "text": "The same six seconds before and after filtering. Both lines are centered so their shapes are easier to compare.",
+                "italic": true
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "heading": "What does one training example look like?",
+        "level": 3,
+        "blocks": [
+          {
+            "type": "rich",
+            "runs": [
+              {
+                "text": "Okay, we cleaned up the line. What do we actually give the model?"
+              }
+            ]
+          },
+          {
+            "type": "rich",
+            "runs": [
+              {
+                "text": "We measure the hills. Rise time is how long one takes to go from bottom to top. Pulse width is how long it stays above the halfway mark."
+              }
+            ]
+          },
+          {
+            "type": "rich",
+            "runs": [
+              {
+                "text": "Here’s one real example from the 30-second window in the chart."
+              }
+            ]
+          },
+          {
+            "type": "rich",
+            "runs": [
+              {
+                "text": "What the model sees.",
+                "bold": true
+              },
+              {
+                "text": " An estimated pulse rate of 92.5 beats per minute, a rise time of about 0.18 seconds, and a pulse width of about 0.21 seconds. The last two are averages across beats."
+              }
+            ]
+          },
+          {
+            "type": "rich",
+            "runs": [
+              {
+                "text": "What it learns to predict.",
+                "bold": true
+              },
+              {
+                "text": " 140.2 over 60.7 mmHg. The first number is the top blood pressure number. The second is the bottom number."
+              }
+            ]
+          },
+          {
+            "type": "rich",
+            "runs": [
+              {
+                "text": "Where did those answers come from? We used the pressure line recorded during those same 30 seconds. We took the middle value of its high points for the top number and the middle value of its low points for the bottom number. That way one unusual beat had less say."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "heading": "Training the model",
+        "level": 2,
+        "blocks": [
+          {
+            "type": "rich",
+            "runs": [
+              {
+                "text": "We gave Random Forest, Extra Trees, XGBoost, and a small neural network called an MLP measurements from the pulse. That includes things like how quickly the pulse rose and how far apart the beats were."
+              }
+            ]
+          },
+          {
+            "type": "rich",
+            "runs": [
+              {
+                "text": "We also tried 1D CNNs. They look for patterns in the waveform itself. One used the waveform along with our pulse measurements. Another looked for patterns of different lengths."
+              }
+            ]
+          },
+          {
+            "type": "rich",
+            "runs": [
+              {
+                "text": "We read a few blog posts about using large language models (LLMs) to change a model’s weights. Weights are numbers inside a model that shape its guesses. So we tried it. With help from an LLM, we lowered the weights our pulse model used to guess the gap between the top and bottom blood pressure numbers by 10%. We ran the same test again. The average error changed by less than 0.01 mmHg, so we kept XGBoost as our final model."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "heading": "Testing the model",
+        "level": 2,
+        "blocks": [
+          {
+            "type": "rich",
+            "runs": [
+              {
+                "text": "We kept each recording together. Some recordings taught the models, some helped us choose settings, and the rest gave us a final test."
+              }
+            ]
+          },
+          {
+            "type": "rich",
+            "runs": [
+              {
+                "text": "Why bother? Two pieces from the same recording can look alike. Keeping them together makes the test more like seeing a new recording."
+              }
+            ]
+          },
+          {
+            "type": "rich",
+            "runs": [
+              {
+                "text": "The table shows how far off the estimates were on average, in mmHg. If the answer was 120 and we guessed 130, that’s a miss of 10."
+              }
+            ]
+          },
+          {
+            "type": "rich",
+            "runs": [
+              {
+                "text": "The final notebook compares the simple guess, Extra Trees, and XGBoost on 12,523 test windows. The table also shows results from our earlier 30-second experiments."
+              }
+            ]
+          },
+          {
+            "type": "table",
+            "rows": [
+              [
+                "Model",
+                "Systolic error",
+                "Diastolic error"
+              ],
+              [
+                "Simple baseline",
+                "18.29",
+                "8.59"
+              ],
+              [
+                "Random Forest",
+                "14.09",
+                "7.23"
+              ],
+              [
+                "Small neural network (MLP)",
+                "13.41",
+                "6.79"
+              ],
+              [
+                "1D CNN with pulse measurements",
+                "12.84",
+                "6.40"
+              ],
+              [
+                "1D CNN with multiple pattern lengths",
+                "12.40",
+                "6.30"
+              ],
+              [
+                "Extra Trees",
+                "12.49",
+                "6.62"
+              ],
+              [
+                "XGBoost",
+                "11.60",
+                "6.04"
+              ]
+            ]
+          },
+          {
+            "type": "rich",
+            "runs": [
+              {
+                "text": "XGBoost had the lowest error in the final comparison. So that’s what we used in the demo. "
+              },
+              {
+                "text": "Final notebook",
+                "url": "https://github.com/Break-Through-Tech/Microsoft-1A-educational-blood-pressure-estimation/blob/main/notebooks/final.ipynb"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "heading": "What did XGBoost look at?",
+        "level": 3,
+        "blocks": [
+          {
+            "type": "rich",
+            "runs": [
+              {
+                "text": "A measurement we give the model is called a feature. How long the pulse takes to rise is one example."
+              }
+            ]
+          },
+          {
+            "type": "rich",
+            "runs": [
+              {
+                "text": "We looked at which features helped XGBoost make better guesses during training. The chart shows a few that stood out."
+              }
+            ]
+          },
+          {
+            "type": "placeholder",
+            "number": 7,
+            "text": "XGBoost feature importance"
+          },
+          {
+            "type": "rich",
+            "runs": [
+              {
+                "text": "Five pulse measurements from the final notebook’s importance chart. Longer bars mean the measurement helped the model more during training.",
+                "italic": true
+              }
+            ]
+          },
+          {
+            "type": "rich",
+            "runs": [
+              {
+                "text": "The top number’s model got a lot of help from how much of the time the pulse was rising. For the bottom number, the area under a typical beat stood out. Picture shading in the space under one little hill."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "heading": "Getting a pulse from the camera",
+        "level": 2,
+        "blocks": [
+          {
+            "type": "rich",
+            "runs": [
+              {
+                "text": "Now, back to the camera."
+              }
+            ]
+          },
+          {
+            "type": "rich",
+            "runs": [
+              {
+                "text": "When your heart beats, the color of your face changes a tiny bit. FacePhys looks at those changes from one video frame to the next and turns them into a pulse line."
+              }
+            ]
+          },
+          {
+            "type": "rich",
+            "runs": [
+              {
+                "text": "That line gives us a heart rate. If you click Estimate blood pressure, we measure the shape and timing of the pulse and give those numbers to XGBoost."
+              }
+            ]
+          },
+          {
+            "type": "rich",
+            "runs": [
+              {
+                "text": "Out come two estimates. One for the top number and one for the bottom."
+              }
+            ]
+          },
+          {
+            "type": "rich",
+            "runs": [
+              {
+                "text": "Our model is still under development and not at all medical grade yet. However, we hope to develop towards it!"
+              }
+            ]
+          },
+          {
+            "type": "rich",
+            "runs": [
+              {
+                "text": "An example of what it looks like:"
+              }
+            ]
+          },
+          {
+            "type": "placeholder",
+            "number": 8,
+            "text": "Pulse2BP demo"
+          },
+          {
+            "type": "rich",
+            "runs": [
+              {
+                "text": "Try the Pulse2BP demo",
+                "url": "https://pulse2bp-demo.onrender.com/"
+              }
+            ]
+          }
+        ]
+      }
+    ]
   }
 ]
