@@ -254,9 +254,10 @@
             ]
           },
           {
-            "type": "placeholder",
+            "type": "image",
             "number": 1,
-            "text": "Pulse waveform example"
+            "text": "Pulse waveform example",
+            "src": "assets/blogs/pulse2bp/1.png"
           }
         ]
       },
@@ -292,9 +293,10 @@
             ]
           },
           {
-            "type": "placeholder",
+            "type": "image",
             "number": 2,
-            "text": "Full recording and 30-second window"
+            "text": "Full recording and 30-second window",
+            "src": "assets/blogs/pulse2bp/2.png"
           }
         ]
       },
@@ -308,9 +310,10 @@
         "level": 3,
         "blocks": [
           {
-            "type": "placeholder",
+            "type": "image",
             "number": 3,
-            "text": "Thinking about the waveform"
+            "text": "Thinking about the waveform",
+            "src": "assets/blogs/pulse2bp/3.png"
           },
           {
             "type": "rich",
@@ -360,9 +363,10 @@
             ]
           },
           {
-            "type": "placeholder",
+            "type": "image",
             "number": 4,
-            "text": "Nearly flat waveform"
+            "text": "Nearly flat waveform",
+            "src": "assets/blogs/pulse2bp/4.png"
           },
           {
             "type": "rich",
@@ -388,9 +392,10 @@
             ]
           },
           {
-            "type": "placeholder",
+            "type": "image",
             "number": 5,
-            "text": "Clean and noisy pulse windows"
+            "text": "Clean and noisy pulse windows",
+            "src": "assets/blogs/pulse2bp/5.png"
           },
           {
             "type": "rich",
@@ -598,9 +603,10 @@
             ]
           },
           {
-            "type": "placeholder",
+            "type": "image",
             "number": 6,
-            "text": "Before and after filtering"
+            "text": "Before and after filtering",
+            "src": "assets/blogs/pulse2bp/6.png"
           },
           {
             "type": "rich",
@@ -821,9 +827,10 @@
             ]
           },
           {
-            "type": "placeholder",
+            "type": "image",
             "number": 7,
-            "text": "XGBoost feature importance"
+            "text": "XGBoost feature importance",
+            "src": "assets/blogs/pulse2bp/7.png"
           },
           {
             "type": "rich",
@@ -897,9 +904,10 @@
             ]
           },
           {
-            "type": "placeholder",
+            "type": "image",
             "number": 8,
-            "text": "Pulse2BP demo"
+            "text": "Pulse2BP demo",
+            "src": "assets/blogs/pulse2bp/8.png"
           },
           {
             "type": "rich",
