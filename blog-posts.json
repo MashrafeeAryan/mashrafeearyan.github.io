@@ -921,5 +921,247 @@
         ]
       }
     ]
+  },
+  {
+    "slug": "cloudstack-rolling-maintenance",
+    "category": "cloudstack",
+    "date": "2026-12-07",
+    "title": "",
+    "summary": "",
+    "sections": [
+      {
+        "heading": "Issue",
+        "level": 2,
+        "blocks": [
+          {
+            "type": "p",
+            "text": "A cluster can have a lot of servers. Say we have two, server A and server B. If we need to do maintenance on server A, the obvious choice is to move its virtual machines (VMs) to server B. That way, the VMs can keep running while we work on server A."
+          },
+          {
+            "type": "p",
+            "text": "When an administrator starts rolling maintenance, CloudStack calls `disableClusterIfEnabled()` to keep new workloads off the cluster. The planner, which decides where VMs can move, sees that the cluster is disabled and skips all its servers, including server B. So even if server B has room, CloudStack can get stuck trying to move the VMs off server A."
+          }
+        ]
+      },
+      {
+        "heading": "Solution",
+        "level": 2,
+        "blocks": [
+          {
+            "type": "p",
+            "text": "We store the rolling maintenance job ID on the cluster. While that job is active, CloudStack skips the cluster for requests that would add to its workload."
+          },
+          {
+            "type": "p",
+            "text": "Moving a VM from server A to server B keeps the total workload in the cluster the same. CloudStack can still make that move and keep new workloads off the cluster during maintenance."
+          }
+        ]
+      },
+      {
+        "heading": "Files Changed and Why",
+        "level": 2,
+        "blocks": []
+      },
+      {
+        "heading": "RollingMaintenanceManagerImpl.java",
+        "level": 3,
+        "blocks": []
+      },
+      {
+        "heading": "What it did before",
+        "level": 4,
+        "blocks": [
+          {
+            "type": "p",
+            "text": "It disabled the cluster and then took care of one server at a time."
+          }
+        ]
+      },
+      {
+        "heading": "What we changed and why",
+        "level": 4,
+        "blocks": [
+          {
+            "type": "p",
+            "text": "It now saves the job ID to pause new workloads and clears the pause when the job ends."
+          }
+        ]
+      },
+      {
+        "heading": "ClusterDetailsDao.java",
+        "level": 3,
+        "blocks": []
+      },
+      {
+        "heading": "What it did before",
+        "level": 4,
+        "blocks": [
+          {
+            "type": "p",
+            "text": "It saved and read extra information about each cluster."
+          }
+        ]
+      },
+      {
+        "heading": "What we changed and why",
+        "level": 4,
+        "blocks": [
+          {
+            "type": "p",
+            "text": "We added a shared name for the setting so CloudStack knows where to save and find the job ID."
+          }
+        ]
+      },
+      {
+        "heading": "DeploymentPlanningManager.java",
+        "level": 3,
+        "blocks": []
+      },
+      {
+        "heading": "What it did before",
+        "level": 4,
+        "blocks": [
+          {
+            "type": "p",
+            "text": "It listed what other parts of CloudStack could ask the planner to do."
+          }
+        ]
+      },
+      {
+        "heading": "What we changed and why",
+        "level": 4,
+        "blocks": [
+          {
+            "type": "p",
+            "text": "We added a way to ask the planner whether rolling maintenance has paused new workloads for a cluster."
+          }
+        ]
+      },
+      {
+        "heading": "DeploymentPlanningManagerImpl.java",
+        "level": 3,
+        "blocks": []
+      },
+      {
+        "heading": "What it did before",
+        "level": 4,
+        "blocks": [
+          {
+            "type": "p",
+            "text": "It decided which servers CloudStack could use for a VM."
+          }
+        ]
+      },
+      {
+        "heading": "What we changed and why",
+        "level": 4,
+        "blocks": [
+          {
+            "type": "p",
+            "text": "It now skips paused clusters for new workloads and still considers servers in the same cluster when moving a VM within it."
+          }
+        ]
+      },
+      {
+        "heading": "VirtualMachineManagerImpl.java",
+        "level": 3,
+        "blocks": []
+      },
+      {
+        "heading": "What it did before",
+        "level": 4,
+        "blocks": [
+          {
+            "type": "p",
+            "text": "It handled VM moves, including moves to a server picked by an administrator."
+          }
+        ]
+      },
+      {
+        "heading": "What we changed and why",
+        "level": 4,
+        "blocks": [
+          {
+            "type": "p",
+            "text": "It now tells the planner when a VM is moving and checks the pause even when an administrator picks the server by hand."
+          }
+        ]
+      },
+      {
+        "heading": "RollingMaintenanceManagerImplTest.java",
+        "level": 3,
+        "blocks": []
+      },
+      {
+        "heading": "What it did before",
+        "level": 4,
+        "blocks": [
+          {
+            "type": "p",
+            "text": "It tested how CloudStack runs rolling maintenance."
+          }
+        ]
+      },
+      {
+        "heading": "What we changed and why",
+        "level": 4,
+        "blocks": [
+          {
+            "type": "p",
+            "text": "We added tests to check that a failed job clears its own pause and that a second job leaves an active pause alone."
+          }
+        ]
+      },
+      {
+        "heading": "DeploymentPlanningManagerImplTest.java",
+        "level": 3,
+        "blocks": []
+      },
+      {
+        "heading": "What it did before",
+        "level": 4,
+        "blocks": [
+          {
+            "type": "p",
+            "text": "It tested how the planner decides where a VM can go."
+          }
+        ]
+      },
+      {
+        "heading": "What we changed and why",
+        "level": 4,
+        "blocks": [
+          {
+            "type": "p",
+            "text": "We added tests to check that a paused cluster can still handle moves between its own servers while keeping new workloads out."
+          }
+        ]
+      },
+      {
+        "heading": "VirtualMachineManagerImplTest.java",
+        "level": 3,
+        "blocks": []
+      },
+      {
+        "heading": "What it did before",
+        "level": 4,
+        "blocks": [
+          {
+            "type": "p",
+            "text": "It tested how CloudStack manages and moves VMs."
+          }
+        ]
+      },
+      {
+        "heading": "What we changed and why",
+        "level": 4,
+        "blocks": [
+          {
+            "type": "p",
+            "text": "We added tests to check that picking a server by hand still allows a move within the same cluster and blocks a move into another paused cluster."
+          }
+        ]
+      }
+    ]
   }
 ]
