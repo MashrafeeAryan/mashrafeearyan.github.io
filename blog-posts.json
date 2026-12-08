@@ -926,7 +926,7 @@
     "slug": "cloudstack-rolling-maintenance",
     "category": "cloudstack",
     "date": "2026-12-07",
-    "title": "",
+    "title": "Allow same-cluster VM moves during rolling maintenance",
     "summary": "",
     "sections": [
       {
@@ -960,12 +960,14 @@
       {
         "heading": "Files Changed and Why",
         "level": 2,
-        "blocks": []
+        "blocks": [],
+        "collapsed": true
       },
       {
         "heading": "RollingMaintenanceManagerImpl.java",
         "level": 3,
-        "blocks": []
+        "blocks": [],
+        "url": "https://github.com/MashrafeeAryan/cloudstack/blob/244639b9122697a6bd7e2ef8af942512a5fd2dd8/server/src/main/java/com/cloud/resource/RollingMaintenanceManagerImpl.java"
       },
       {
         "heading": "What it did before",
@@ -990,7 +992,8 @@
       {
         "heading": "ClusterDetailsDao.java",
         "level": 3,
-        "blocks": []
+        "blocks": [],
+        "url": "https://github.com/MashrafeeAryan/cloudstack/blob/244639b9122697a6bd7e2ef8af942512a5fd2dd8/engine/schema/src/main/java/com/cloud/dc/ClusterDetailsDao.java"
       },
       {
         "heading": "What it did before",
@@ -1015,7 +1018,8 @@
       {
         "heading": "DeploymentPlanningManager.java",
         "level": 3,
-        "blocks": []
+        "blocks": [],
+        "url": "https://github.com/MashrafeeAryan/cloudstack/blob/244639b9122697a6bd7e2ef8af942512a5fd2dd8/engine/components-api/src/main/java/com/cloud/deploy/DeploymentPlanningManager.java"
       },
       {
         "heading": "What it did before",
@@ -1040,7 +1044,8 @@
       {
         "heading": "DeploymentPlanningManagerImpl.java",
         "level": 3,
-        "blocks": []
+        "blocks": [],
+        "url": "https://github.com/MashrafeeAryan/cloudstack/blob/244639b9122697a6bd7e2ef8af942512a5fd2dd8/server/src/main/java/com/cloud/deploy/DeploymentPlanningManagerImpl.java"
       },
       {
         "heading": "What it did before",
@@ -1065,7 +1070,8 @@
       {
         "heading": "VirtualMachineManagerImpl.java",
         "level": 3,
-        "blocks": []
+        "blocks": [],
+        "url": "https://github.com/MashrafeeAryan/cloudstack/blob/244639b9122697a6bd7e2ef8af942512a5fd2dd8/engine/orchestration/src/main/java/com/cloud/vm/VirtualMachineManagerImpl.java"
       },
       {
         "heading": "What it did before",
@@ -1090,7 +1096,8 @@
       {
         "heading": "RollingMaintenanceManagerImplTest.java",
         "level": 3,
-        "blocks": []
+        "blocks": [],
+        "url": "https://github.com/MashrafeeAryan/cloudstack/blob/244639b9122697a6bd7e2ef8af942512a5fd2dd8/server/src/test/java/com/cloud/resource/RollingMaintenanceManagerImplTest.java"
       },
       {
         "heading": "What it did before",
@@ -1115,7 +1122,8 @@
       {
         "heading": "DeploymentPlanningManagerImplTest.java",
         "level": 3,
-        "blocks": []
+        "blocks": [],
+        "url": "https://github.com/MashrafeeAryan/cloudstack/blob/244639b9122697a6bd7e2ef8af942512a5fd2dd8/server/src/test/java/com/cloud/deploy/DeploymentPlanningManagerImplTest.java"
       },
       {
         "heading": "What it did before",
@@ -1140,7 +1148,8 @@
       {
         "heading": "VirtualMachineManagerImplTest.java",
         "level": 3,
-        "blocks": []
+        "blocks": [],
+        "url": "https://github.com/MashrafeeAryan/cloudstack/blob/244639b9122697a6bd7e2ef8af942512a5fd2dd8/engine/orchestration/src/test/java/com/cloud/vm/VirtualMachineManagerImplTest.java"
       },
       {
         "heading": "What it did before",
@@ -1162,6 +1171,7 @@
           }
         ]
       }
-    ]
+    ],
+    "source": "https://github.com/apache/cloudstack/pull/14988"
   }
 ]
