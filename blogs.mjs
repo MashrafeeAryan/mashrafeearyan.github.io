@@ -4,7 +4,20 @@ export function renderBlogPages(posts,page,esc){
  const date=d=>new Intl.DateTimeFormat('en-US',{year:'numeric',month:'long',day:'numeric',timeZone:'UTC'}).format(new Date(d+'T00:00:00Z'));
  const logo=(p,prefix)=>`<img class="blog-logo" src="${prefix}assets/logos/${categories[p.category].logo}" alt="${categories[p.category].label} logo" width="64" height="64">`;
  const inline=s=>esc(s).replace(/`([^`]+)`/g,'<code>$1</code>');
- const renderBlock=b=>{if(b.type==="rich")return `<p>${b.runs.map(r=>{let t=esc(r.text);if(r.bold)t=`<strong>${t}</strong>`;if(r.italic)t=`<em>${t}</em>`;return r.url?`<a href="${esc(r.url)}">${t}</a>`:t}).join("")}</p>`;if(b.type==="table")return `<div class="article-table"><table><thead><tr>${b.rows[0].map(c=>`<th scope="col">${esc(c)}</th>`).join("")}</tr></thead><tbody>${b.rows.slice(1).map(row=>`<tr>${row.map(c=>`<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;if(b.type==="image")return `<figure class="article-figure" data-image="${b.number}"><img src="../../${esc(b.src)}" alt="${esc(b.text)}" loading="lazy" decoding="async"></figure>`;if(b.type==="placeholder")return `<figure class="article-placeholder" data-image="${b.number}"><figcaption>Image ${b.number} — ${esc(b.text)} (coming soon)</figcaption></figure>`;return b.type==="code"?`<pre><code>${esc(b.text)}</code></pre>`:`<p>${esc(b.text).replace(/`([^`]+)`/g,'<code>$1</code>')}</p>`};
+ const renderBlock=b=>{
+  if(b.type==="rich")return `<p>${b.runs.map(r=>{let t=esc(r.text);if(r.bold)t=`<strong>${t}</strong>`;if(r.italic)t=`<em>${t}</em>`;return r.url?`<a href="${esc(r.url)}">${t}</a>`:t}).join("")}</p>`;
+  if(b.type==="list")return `<ul>${b.items.map(item=>`<li>${inline(item)}</li>`).join("")}</ul>`;
+  if(b.type==="table"){
+   const [headers,...rows]=b.rows;
+   const alignment=i=>b.numericColumns?.includes(i)?' class="article-table-number"':"";
+   const head=headers.map((cell,i)=>`<th scope="col"${alignment(i)}>${esc(cell)}</th>`).join("");
+   const body=rows.map(row=>`<tr>${row.map((cell,i)=>`<td${alignment(i)}>${esc(cell)}</td>`).join("")}</tr>`).join("");
+   return `<div class="article-table"><table><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table></div>`;
+  }
+  if(b.type==="image")return `<figure class="article-figure" data-image="${b.number}"><img src="../../${esc(b.src)}" alt="${esc(b.text)}" loading="lazy" decoding="async"></figure>`;
+  if(b.type==="placeholder")return `<figure class="article-placeholder" data-image="${b.number}"><figcaption>Image ${b.number} — ${esc(b.text)} (coming soon)</figcaption></figure>`;
+  return b.type==="code"?`<pre><code>${esc(b.text)}</code></pre>`:`<p>${inline(b.text)}</p>`;
+ };
  const sorted=[...posts].sort((a,b)=>b.date.localeCompare(a.date));
  const out={};
  const list=sorted.map(p=>`<article class="blog-item"><a class="blog-thumbnail" href="${esc(p.slug)}/" tabindex="-1" aria-hidden="true">${logo(p,'../')}</a><div><div class="blog-meta"><span>${esc(categories[p.category].label)}</span><time datetime="${esc(p.date)}">${date(p.date)}</time></div>${p.title?`<h2><a href="${esc(p.slug)}/">${esc(p.title)}</a></h2>`:""}${p.summary?`<p>${esc(p.summary)}</p>`:""}<a class="blog-read" href="${esc(p.slug)}/">Read article <span aria-hidden="true">→</span></a></div></article>`).join('');
